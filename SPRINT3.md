@@ -23,7 +23,7 @@ the following tasks where not finished during sprint 2 and need to be completed 
 
 | Task | Owner | Due Date | Status | Review Notes |
 |---|---|---|---|---|
-| finalise Multi vendor Ordering Operational BPMN| Daniel mcnamara | 29/11 | in progress | |
+| finalise Multi vendor Ordering Operational BPMN| Daniel mcnamara | | in progress | |
 | complete vendor specific messaging| | 01/12 | in progress| |
 | implement and test second functionality in camunda | Wayne Tong | | In progress | |
 | verify camunda forms and user interactions | | | Not Started | |
