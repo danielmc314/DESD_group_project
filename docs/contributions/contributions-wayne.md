@@ -10,13 +10,13 @@ Member 1 – (Wayne)
 
 ---
 
-Date:
+Date: 29/11/26
 
-Task at hand:
+Task at hand: Connecting two major functionalities
 
-Progress:
+Progress: Finished 
 
-Files or Documents Updated:
+Files or Documents Updated: operationalModel.bpmn created
 
 Issues raised, if any:
 
