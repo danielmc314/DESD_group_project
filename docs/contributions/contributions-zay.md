@@ -6,7 +6,7 @@ Each member is responsible for updating their own section whenever they complete
 
 ### Contribution Updates
 
-Member 1 – (Zay)
+---
 
 Date:
 
@@ -18,3 +18,6 @@ Files or Documents Updated:
 
 Issues raised, if any:
 
+Other member comments:
+
+---

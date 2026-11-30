@@ -8,6 +8,8 @@ Each member is responsible for updating their own section whenever they complete
 
 Member 1 – (Dan)
 
+---
+
 Date:
 
 Task at hand:
@@ -18,3 +20,6 @@ Files or Documents Updated:
 
 Issues raised, if any:
 
+Other member comments:
+
+---

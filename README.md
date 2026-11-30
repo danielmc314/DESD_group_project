@@ -83,7 +83,7 @@ Softwares you can run files via browser or locally:
 
 ## 8. Running the Application
 
-[Add the correct commands once the development setup has been agreed and implemented.]
+[Add the correct commands once the development setup has been implemented.]
 
 ## 9. Testing
 
