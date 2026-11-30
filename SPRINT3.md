@@ -15,8 +15,8 @@ the following tasks where not finished during sprint 2 and need to be completed 
 
 | Task | Owner | Due Date | Status | Review Notes|
 |---|---|---|---|---|
-|Complete SD model |  | | Not Started| |
-|Complete SR model |  | | Not Started| |
+|Complete SD model | John Robinson | | Review | |
+|Complete SR model | John Robinson | | Review | |
 |complete second functionality operational model| | | Not started | |
 
 ## Sprint 3 Tasks
