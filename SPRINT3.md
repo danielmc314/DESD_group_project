@@ -30,7 +30,7 @@ the following tasks where not finished during sprint 2 and need to be completed 
 | test alternate paths and exception handling| | | Not started | |
 | Verify all models, Forms and code are committed to github | Daniel Mcnamara | | Not Started | | 
 | Test both functionalitys end to end | all members | | Not started | |
-| Complete README and other documentation| | | Not Started | |
+| Complete README and other documentation| John Robinson | 29/11 | in progress | |
 | Prepare for final demonstration | all members | | Not started | |
 | complete contribution matrix | All members | | Not started | |
 | final project review | Daniel mcnamara | | Not started | |
