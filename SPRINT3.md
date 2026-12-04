@@ -33,6 +33,7 @@ the following tasks where not finished during sprint 2 and need to be completed 
 | Complete README and other documentation| John Robinson | | in progress | |
 | Prepare for final demonstration | all members | | Not started | |
 | complete contribution matrix | All members | | Not started | |
+| Test BPMN process and validate test scenarios | Zay Yar Kyaw | | In Progress | |
 | final project review | Daniel mcnamara | | Not started | |
 
 ## Task Status Definitions 
