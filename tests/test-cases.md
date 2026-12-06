@@ -240,7 +240,7 @@
 | Check Expiry Dates | 2 | 2 | 0 |
 | Generate List of Unavailable Items | 4 | 4 | 0 |
 | Record Order Validation Results | 4 | 4 | 1 |
-| **Total** | **14** | **13** | **1** |
+| **Total** | **14** | **14** | **1** |
 
 **Overall Result:** All 14 test cases have confirmed PASS results.
 
