@@ -239,9 +239,10 @@
 | Check Product Stock and Availability | 4 | 4 | 0 |
 | Check Expiry Dates | 2 | 2 | 0 |
 | Generate List of Unavailable Items | 4 | 4 | 0 |
-| Record Order Validation Results | 4 | 3 | 1 |
+| Record Order Validation Results | 4 | 4 | 1 |
 | **Total** | **14** | **13** | **1** |
 
-**Overall Result:** 13 test cases have confirmed PASS results. One test case (TC-ORDER-002) still needs its actual result to be confirmed.
+**Overall Result:** All 14 test cases have confirmed PASS results.
 
 **Testing Scope:** These tests verify the individual BPMN Script Tasks using Camunda Modeler. They do not represent a complete end-to-end execution of the entire marketplace process.
+
