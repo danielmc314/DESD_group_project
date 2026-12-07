@@ -15,5 +15,5 @@
 - implement workers into process / Wayne Tong
 
 ### Next meeting ?
-- **Date:** 3/12/2026
+- **Date:** 7/12/2026
 - **Topics to discuss:** potential improvements to SI or SR diagrams, updating project documentation, completing full end to end process
