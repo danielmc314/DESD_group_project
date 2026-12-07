@@ -134,15 +134,16 @@ Status: PASS
 - **Actual Result:** `dateValid = true`
 - **Status:** PASS
 
-### TC-DATE-002: Expired Product
+TC-ORDER-002: Insufficient Stock Only
 
-- **Input:**
-  - Best-before date: `2026-12-05`
-  - Requested fulfilment date: `2026-12-10`
-- **Expected Result:** `dateValid = false`
-- **Actual Result:** `dateValid = false`
-- **Status:** PASS
+Input:
+unavailableItems contains PRODUCT001.
+stockAvailable = false
+dateAvailable = true
 
+Expected Result: orderValidity = false
+Actual Result: orderValidity = false
+Status: PASS
 ---
 
 ## 3. Generate List of Unavailable Items
