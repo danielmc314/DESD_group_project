@@ -27,6 +27,14 @@ This model is based on the two main functions currently described in the group p
 
 ## Main actors and their rationale
 
+l e s p:
+Softgoal - Protect customer and producer personal information
+Task - Restrict access to account order and settlement records
+Task - Display relevant food information and link product, producer and orde records for traceability
+Softgoal - Provide clear and transparent order information
+Task - Show the producer level order breakdown applicable charges and order changes clearly.
+Softgoal - Provide an accessible and understandable marketplace
+
 ### Customer
 
 **Goals**
