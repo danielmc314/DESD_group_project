@@ -89,17 +89,16 @@
 - **Actual Result:** `stockAvailable = true`
 - **Status:** PASS
 
-### TC-STOCK-002: Insufficient Stock
+**TC-ORDER-002: Insufficient Stock Only**
 
-- **Input:**
-  - Product ID: `PRODUCT001`
-  - Requested quantity: `15`
-  - Available stock: `10`
-  - Active: `true`
-- **Expected Result:** `stockAvailable = false`
-- **Actual Result:** `stockAvailable = false`
-- **Status:** PASS
+Input:  
+unavailableItems contains PRODUCT001.  
+stockAvailable = false  
+dateAvailable = true  
 
+Expected Result: orderValidity = false  
+Actual Result: orderValidity = false  
+Status: PASS
 ### TC-STOCK-003: Inactive Product
 
 - **Input:**
