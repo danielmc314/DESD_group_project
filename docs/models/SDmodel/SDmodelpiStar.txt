@@ -1,11 +1,14 @@
 {
+  "datastructures": [],
+  "concepts": [],
+  "reinforcements": [],
   "actors": [
     {
       "id": "50106c12-d4d8-4782-a559-31c6452427a9",
       "text": "Customer",
       "type": "istar.Actor",
-      "x": 306,
-      "y": 446,
+      "x": 60,
+      "y": 440,
       "customProperties": {
         "Description": ""
       },
@@ -15,7 +18,7 @@
       "id": "3081f075-4489-4c76-b796-95a6c703e46a",
       "text": "BRFN Market",
       "type": "istar.Actor",
-      "x": 875,
+      "x": 1000,
       "y": 455,
       "customProperties": {
         "Description": "BRFN marketplace: the web platform and the network operations behind it"
@@ -26,8 +29,8 @@
       "id": "29366ed1-ed34-4fa5-a64d-d0f4da875f22",
       "text": "Payment Service",
       "type": "istar.Actor",
-      "x": 1426,
-      "y": 452,
+      "x": 1760,
+      "y": 455,
       "customProperties": {
         "Description": ""
       },
@@ -37,8 +40,8 @@
       "id": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
       "text": "Producer",
       "type": "istar.Actor",
-      "x": 885,
-      "y": 795,
+      "x": 1000,
+      "y": 1080,
       "customProperties": {
         "Description": ""
       },
@@ -48,8 +51,8 @@
       "id": "88a8f4f0-ae29-4c27-b9cd-a7e6faa4f33c",
       "text": "BRFN Admin",
       "type": "istar.Actor",
-      "x": 875,
-      "y": 211,
+      "x": 1000,
+      "y": 130,
       "customProperties": {
         "Description": ""
       },
@@ -62,11 +65,13 @@
       "id": "d03f8164-a275-4ac2-90bd-3050f84b5b03",
       "text": "Multi-vendor order placed",
       "type": "istar.Goal",
-      "x": 492,
-      "y": 310,
+      "x": 265,
+      "y": 145,
       "customProperties": {
         "Description": "Evidence: case study / Plan.md - multi-vendor checkout. Goal because Marketplace decides how."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "50106c12-d4d8-4782-a559-31c6452427a9",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
@@ -74,11 +79,13 @@
       "id": "b66a2498-693f-491a-82dd-c56df282028a",
       "text": "Product, price and availability information",
       "type": "istar.Resource",
-      "x": 496,
-      "y": 516,
+      "x": 450,
+      "y": 295,
       "customProperties": {
         "Description": "Evidence: case study - browsing with harvest dates, origin and availability."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "50106c12-d4d8-4782-a559-31c6452427a9",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
@@ -86,11 +93,13 @@
       "id": "806b7815-2e76-4475-9b46-40e4bfc4b4b4",
       "text": "Order confirmation and updates",
       "type": "istar.Resource",
-      "x": 497,
-      "y": 456,
+      "x": 422,
+      "y": 364,
       "customProperties": {
         "Description": "Evidence: Marketplace.bpmn - send confirmation to customer."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "50106c12-d4d8-4782-a559-31c6452427a9",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
@@ -98,11 +107,13 @@
       "id": "741f1b58-3213-4aff-b6bc-e1de21d1cd25",
       "text": "Clear supplier and delivery information",
       "type": "istar.Quality",
-      "x": 492,
-      "y": 376,
+      "x": 540,
+      "y": 172,
       "customProperties": {
         "Description": "Evidence: case study - clear communication about supplier responsibilities, delivery and collection. Assumption: needs measurable criteria."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "50106c12-d4d8-4782-a559-31c6452427a9",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
@@ -110,11 +121,13 @@
       "id": "a2beedb0-16c5-4006-9c75-d23db0fe1822",
       "text": "Product information and availability",
       "type": "istar.Resource",
-      "x": 1004,
-      "y": 638,
+      "x": 850,
+      "y": 800,
       "customProperties": {
         "Description": "Evidence: producers list products, prices and availability windows (case study, CAT-01..03)."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "bed51e58-5b0c-4d56-88c2-58fd7aefe531"
     },
@@ -122,11 +135,13 @@
       "id": "9c2122a0-3a8d-45c2-a34d-85f67ab25b3a",
       "text": "Respond to order requests",
       "type": "istar.Task",
-      "x": 837,
-      "y": 630,
+      "x": 672,
+      "y": 783,
       "customProperties": {
         "Description": "Evidence: Plan.md - producer accepts, part-accepts or rejects within 24h. Task: response is specified."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "bed51e58-5b0c-4d56-88c2-58fd7aefe531"
     },
@@ -134,11 +149,13 @@
       "id": "ec85d361-ec58-4ebf-a8a2-532970593be1",
       "text": "Accepted sub-orders fulfilled",
       "type": "istar.Goal",
-      "x": 362,
-      "y": 630,
+      "x": 130,
+      "y": 800,
       "customProperties": {
         "Description": "Evidence: FWS.bpmn. Goal (outcome): Marketplace does not dictate how producer prepares or hands over."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "bed51e58-5b0c-4d56-88c2-58fd7aefe531"
     },
@@ -146,11 +163,13 @@
       "id": "9f2bc044-ab4a-440a-b196-029898013e8f",
       "text": "Process customer payment",
       "type": "istar.Task",
-      "x": 1097,
-      "y": 363,
+      "x": 1340,
+      "y": 330,
       "customProperties": {
         "Description": "Evidence: Plan.md - Process payment (payment provider, test mode only)."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "29366ed1-ed34-4fa5-a64d-d0f4da875f22"
     },
@@ -158,11 +177,13 @@
       "id": "66e3f678-a770-4f9e-98d6-211467523ccd",
       "text": "Payment result",
       "type": "istar.Resource",
-      "x": 1105,
-      "y": 501,
+      "x": 1340,
+      "y": 490,
       "customProperties": {
         "Description": "Evidence: process-variables doc - paymentStatus. Separates the information from the act of processing."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "29366ed1-ed34-4fa5-a64d-d0f4da875f22"
     },
@@ -170,11 +191,13 @@
       "id": "837fa8c9-7c46-49c4-8b3b-e1d019f72653",
       "text": "Process producer payout",
       "type": "istar.Task",
-      "x": 1095,
-      "y": 441,
+      "x": 1340,
+      "y": 410,
       "customProperties": {
         "Description": "Evidence: VendorFulfilment.bpmn - send payout. Added to SD (settlement was missing)."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "29366ed1-ed34-4fa5-a64d-d0f4da875f22"
     },
@@ -182,11 +205,13 @@
       "id": "824a0f4d-868b-4eb1-bd14-f5be1b962fbc",
       "text": "Disputes and operational problems resolved",
       "type": "istar.Goal",
-      "x": 757,
-      "y": 315,
+      "x": 720,
+      "y": 300,
       "customProperties": {
         "Description": "Evidence: Plan.md - admin handles disputes and non-responding producers. Goal: admin chooses how."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "88a8f4f0-ae29-4c27-b9cd-a7e6faa4f33c"
     },
@@ -194,11 +219,13 @@
       "id": "9d03e099-76f4-4a79-8b5f-1788e6b2764f",
       "text": "Access to order and producer records",
       "type": "istar.Resource",
-      "x": 924,
-      "y": 306,
+      "x": 910,
+      "y": 300,
       "customProperties": {
         "Description": "Evidence: Plan.md ADM-02 - admin views all orders."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "88a8f4f0-ae29-4c27-b9cd-a7e6faa4f33c",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
@@ -206,11 +233,13 @@
       "id": "8f0b42af-e67f-48df-97f9-a86681274234",
       "text": "Accurate order details and notifications",
       "type": "istar.Resource",
-      "x": 1173,
-      "y": 639,
+      "x": 1197,
+      "y": 799,
       "customProperties": {
         "Description": "Evidence: case study - producers need visibility of orders with adequate lead time."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
@@ -218,11 +247,13 @@
       "id": "415f584b-4eea-4fa2-8718-b8edaedb516c",
       "text": "Adequate preparation lead time",
       "type": "istar.Quality",
-      "x": 683,
-      "y": 623,
+      "x": 490,
+      "y": 800,
       "customProperties": {
         "Description": "Evidence: case study - minimum 48 hours. Quality because \"adequate\" needs interpretation; 48h is the proposed measure."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
@@ -230,11 +261,13 @@
       "id": "8e69e47e-4185-4c22-9f1a-86aefc07b2a5",
       "text": "Weekly payout received",
       "type": "istar.Goal",
-      "x": 526,
-      "y": 631,
+      "x": 313,
+      "y": 806,
       "customProperties": {
         "Description": "Evidence: case study - weekly payment settlements. Added to SD (settlement was missing)."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
@@ -242,204 +275,414 @@
       "id": "ce40532f-cd8a-4be7-a195-29020b2c5c1a",
       "text": "Payment statement",
       "type": "istar.Resource",
-      "x": 1343,
-      "y": 639,
+      "x": 1367,
+      "y": 799,
       "customProperties": {
         "Description": "Evidence: case study - transparent audit trail for tax reporting. Added to SD."
       },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
+      "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "be47bad0-c5d5-47c9-9ae8-7152d5c0fb0c",
+      "text": "Clear food information",
+      "type": "istar.Resource",
+      "x": 447,
+      "y": 429,
+      "customProperties": {
+        "Description": "Added from the legal, ethical, social and professional shortlist. Allergen and date details where they apply (FSA allergen guidance)."
+      },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
+      "source": "50106c12-d4d8-4782-a559-31c6452427a9",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "84876af2-f5aa-4ea7-95e2-0d80be5d0a17",
+      "text": "Clear order breakdown and charges",
+      "type": "istar.Resource",
+      "x": 491,
+      "y": 493,
+      "customProperties": {
+        "Description": "Added from the legal, ethical, social and professional shortlist. Producer-level breakdown of a multi-vendor order, prices, charges and updates (CMA consumer law guidance)."
+      },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
+      "source": "50106c12-d4d8-4782-a559-31c6452427a9",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "ce9ff886-d8cb-4e46-b3fb-7d6670a51d8a",
+      "text": "Personal information handled securely",
+      "type": "istar.Quality",
+      "x": 233,
+      "y": 633,
+      "customProperties": {
+        "Description": "Added from the legal, ethical, social and professional shortlist. Quality expectation, not a guarantee (ICO data protection by design and by default)."
+      },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
+      "source": "50106c12-d4d8-4782-a559-31c6452427a9",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "1b6b0004-ea9f-4429-b3d1-a25c334a2730",
+      "text": "Accessible, understandable marketplace",
+      "type": "istar.Quality",
+      "x": 468,
+      "y": 686,
+      "customProperties": {
+        "Description": "Added from the legal, ethical, social and professional shortlist. Quality expectation. Check against WCAG 2.2."
+      },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
+      "source": "50106c12-d4d8-4782-a559-31c6452427a9",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "7627ea14-3f06-449d-9b32-2921cc41cd84",
+      "text": "Investigate food-quality incidents",
+      "type": "istar.Task",
+      "x": 1100,
+      "y": 300,
+      "customProperties": {
+        "Description": "Added from the legal, ethical, social and professional shortlist. Marketplace relies on the BRFN Administrator to investigate reported incidents and record the outcome."
+      },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
+      "source": "3081f075-4489-4c76-b796-95a6c703e46a",
+      "target": "88a8f4f0-ae29-4c27-b9cd-a7e6faa4f33c"
+    },
+    {
+      "id": "e3afe9ac-26df-47f0-9cfd-2afac6ffe276",
+      "text": "Accurate food information",
+      "type": "istar.Resource",
+      "x": 1025,
+      "y": 793,
+      "customProperties": {
+        "Description": "Added from the legal, ethical, social and professional shortlist. Allergen, date and origin details where they apply. The producer supplies it; the marketplace displays it and keeps it traceable but does not verify every statement."
+      },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
+      "source": "3081f075-4489-4c76-b796-95a6c703e46a",
+      "target": "bed51e58-5b0c-4d56-88c2-58fd7aefe531"
+    },
+    {
+      "id": "979d023b-bfd3-4884-8893-7dc0997d9eaf",
+      "text": "Personal information handled securely",
+      "type": "istar.Quality",
+      "x": 1570,
+      "y": 800,
+      "customProperties": {
+        "Description": "Added from the legal, ethical, social and professional shortlist. Quality expectation, not a guarantee (ICO data protection by design and by default)."
+      },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
+      "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "975bb483-a378-4fc2-80f8-a05fe3897f78",
+      "text": "Accessible, understandable marketplace",
+      "type": "istar.Quality",
+      "x": 1750,
+      "y": 870,
+      "customProperties": {
+        "Description": "Added from the legal, ethical, social and professional shortlist. Quality expectation. Check against WCAG 2.2."
+      },
+      "reinforcedBy": [],
+      "directionFlow": "outbound",
       "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     }
   ],
   "links": [
     {
-      "id": "b55689e0-312e-4aea-aff0-1575701e2705",
+      "id": "e0fa57c5-af57-40d5-8108-70170f676748",
+      "type": "istar.DependencyLink",
+      "source": "975bb483-a378-4fc2-80f8-a05fe3897f78",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "581455f7-2e30-48ef-b429-157767f0f4a5",
+      "type": "istar.DependencyLink",
+      "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
+      "target": "975bb483-a378-4fc2-80f8-a05fe3897f78"
+    },
+    {
+      "id": "0f855bb1-70ac-4653-aa5d-8dc5a4b0a6ee",
+      "type": "istar.DependencyLink",
+      "source": "979d023b-bfd3-4884-8893-7dc0997d9eaf",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "d5e8f6c6-b4df-4fce-b2e9-0d913925c7a7",
+      "type": "istar.DependencyLink",
+      "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
+      "target": "979d023b-bfd3-4884-8893-7dc0997d9eaf"
+    },
+    {
+      "id": "903dce60-e23e-4a2c-9be1-44a10c0f3c2d",
+      "type": "istar.DependencyLink",
+      "source": "e3afe9ac-26df-47f0-9cfd-2afac6ffe276",
+      "target": "bed51e58-5b0c-4d56-88c2-58fd7aefe531"
+    },
+    {
+      "id": "eea0f47d-f4d0-4af4-8d9b-06779cc80189",
+      "type": "istar.DependencyLink",
+      "source": "3081f075-4489-4c76-b796-95a6c703e46a",
+      "target": "e3afe9ac-26df-47f0-9cfd-2afac6ffe276"
+    },
+    {
+      "id": "b6c76fe5-1078-434a-a49c-7719e03389d4",
+      "type": "istar.DependencyLink",
+      "source": "7627ea14-3f06-449d-9b32-2921cc41cd84",
+      "target": "88a8f4f0-ae29-4c27-b9cd-a7e6faa4f33c"
+    },
+    {
+      "id": "9aabff41-80ba-4a09-86f6-cd55cbd4425d",
+      "type": "istar.DependencyLink",
+      "source": "3081f075-4489-4c76-b796-95a6c703e46a",
+      "target": "7627ea14-3f06-449d-9b32-2921cc41cd84"
+    },
+    {
+      "id": "71bd61c6-a027-40ae-bc51-e869e1969f9e",
+      "type": "istar.DependencyLink",
+      "source": "1b6b0004-ea9f-4429-b3d1-a25c334a2730",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "3f630d49-20b3-4757-a165-c9e554719e0e",
+      "type": "istar.DependencyLink",
+      "source": "50106c12-d4d8-4782-a559-31c6452427a9",
+      "target": "1b6b0004-ea9f-4429-b3d1-a25c334a2730"
+    },
+    {
+      "id": "7cc0c74a-ad6b-496d-8de9-77f0666b6ef3",
+      "type": "istar.DependencyLink",
+      "source": "ce9ff886-d8cb-4e46-b3fb-7d6670a51d8a",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "b0101c42-e410-43a2-8131-7ba2d18162e7",
+      "type": "istar.DependencyLink",
+      "source": "50106c12-d4d8-4782-a559-31c6452427a9",
+      "target": "ce9ff886-d8cb-4e46-b3fb-7d6670a51d8a"
+    },
+    {
+      "id": "ed8a66b4-a787-45db-840d-d178ea010bc7",
+      "type": "istar.DependencyLink",
+      "source": "84876af2-f5aa-4ea7-95e2-0d80be5d0a17",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "6e83bd68-562c-4ae6-b3e9-9dcd9db26840",
+      "type": "istar.DependencyLink",
+      "source": "50106c12-d4d8-4782-a559-31c6452427a9",
+      "target": "84876af2-f5aa-4ea7-95e2-0d80be5d0a17"
+    },
+    {
+      "id": "addb2c8e-98d1-45a4-8ae8-39128a9f32a1",
+      "type": "istar.DependencyLink",
+      "source": "be47bad0-c5d5-47c9-9ae8-7152d5c0fb0c",
+      "target": "3081f075-4489-4c76-b796-95a6c703e46a"
+    },
+    {
+      "id": "f50b3963-3a88-4183-bc7d-bc85028968aa",
+      "type": "istar.DependencyLink",
+      "source": "50106c12-d4d8-4782-a559-31c6452427a9",
+      "target": "be47bad0-c5d5-47c9-9ae8-7152d5c0fb0c"
+    },
+    {
+      "id": "6fcb25ef-d8cc-4291-a602-99ff0da8861f",
       "type": "istar.DependencyLink",
       "source": "ce40532f-cd8a-4be7-a195-29020b2c5c1a",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
     {
-      "id": "fc5679f7-6e46-444d-ac57-ca207454f910",
+      "id": "3930fdea-03c1-42d3-ad35-3fd8043193b9",
       "type": "istar.DependencyLink",
       "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
       "target": "ce40532f-cd8a-4be7-a195-29020b2c5c1a"
     },
     {
-      "id": "440c5655-f253-445b-800e-670b2a9ad1ae",
+      "id": "b43bf8e4-bcf9-421f-8c4e-f23ea05e79f6",
       "type": "istar.DependencyLink",
       "source": "8e69e47e-4185-4c22-9f1a-86aefc07b2a5",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
     {
-      "id": "0afdd5f0-fa2b-42a7-ade1-31c9bd318d48",
+      "id": "7bce6356-a2f8-44e7-be66-b6741e5bb1d6",
       "type": "istar.DependencyLink",
       "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
       "target": "8e69e47e-4185-4c22-9f1a-86aefc07b2a5"
     },
     {
-      "id": "231829d0-fe51-46b6-b3d3-18eb9a74fa61",
+      "id": "3f22886f-fc79-475a-a90e-683fe13fa6ed",
       "type": "istar.DependencyLink",
       "source": "415f584b-4eea-4fa2-8718-b8edaedb516c",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
     {
-      "id": "1270863b-6737-48f0-ac7e-c1b8e493e1c6",
+      "id": "f2656098-f361-42e9-9c0d-b2d79885b291",
       "type": "istar.DependencyLink",
       "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
       "target": "415f584b-4eea-4fa2-8718-b8edaedb516c"
     },
     {
-      "id": "06f68397-abd2-4985-acec-97df0d5653cf",
+      "id": "66e3aa13-c7a3-4459-b919-b6a1b88869aa",
       "type": "istar.DependencyLink",
       "source": "8f0b42af-e67f-48df-97f9-a86681274234",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
     {
-      "id": "fc5de2e7-4c94-495f-b55d-039df620fbdb",
+      "id": "47b31ad5-8bdb-4a08-8e53-e61aa03fa7b6",
       "type": "istar.DependencyLink",
       "source": "bed51e58-5b0c-4d56-88c2-58fd7aefe531",
       "target": "8f0b42af-e67f-48df-97f9-a86681274234"
     },
     {
-      "id": "33d3fb3d-9c6f-440c-b3ed-71b417858300",
+      "id": "548a3008-5915-4977-8f60-5728930c3b70",
       "type": "istar.DependencyLink",
       "source": "9d03e099-76f4-4a79-8b5f-1788e6b2764f",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
     {
-      "id": "d586a562-c79c-4c28-89a2-630d9ff0751f",
+      "id": "b117100a-f94d-42c8-847d-a484015847e5",
       "type": "istar.DependencyLink",
       "source": "88a8f4f0-ae29-4c27-b9cd-a7e6faa4f33c",
       "target": "9d03e099-76f4-4a79-8b5f-1788e6b2764f"
     },
     {
-      "id": "d8e20dc9-a753-4fb4-8ba0-57b124589fa1",
+      "id": "50d8c22b-d6f3-4456-a2f5-79ae4814a352",
       "type": "istar.DependencyLink",
       "source": "824a0f4d-868b-4eb1-bd14-f5be1b962fbc",
       "target": "88a8f4f0-ae29-4c27-b9cd-a7e6faa4f33c"
     },
     {
-      "id": "c06e8061-b8ab-4e0a-b10b-4c5fb46e8f58",
+      "id": "438e4e7b-f196-471c-91fa-f70fb1e8de1e",
       "type": "istar.DependencyLink",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "824a0f4d-868b-4eb1-bd14-f5be1b962fbc"
     },
     {
-      "id": "4696d7a8-0c94-451f-9207-df175d412639",
+      "id": "f9f70e2e-58ca-427e-984a-be8872628c5c",
       "type": "istar.DependencyLink",
       "source": "837fa8c9-7c46-49c4-8b3b-e1d019f72653",
       "target": "29366ed1-ed34-4fa5-a64d-d0f4da875f22"
     },
     {
-      "id": "f5ade841-4cab-4db9-9662-8ec129976414",
+      "id": "0fe1ca16-2e9f-4a13-a66f-c5210c2b6654",
       "type": "istar.DependencyLink",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "837fa8c9-7c46-49c4-8b3b-e1d019f72653"
     },
     {
-      "id": "b6495763-476c-4444-a56c-cb28d425e49f",
+      "id": "54b89b13-6968-4713-8f32-1d4a1c027171",
       "type": "istar.DependencyLink",
       "source": "66e3f678-a770-4f9e-98d6-211467523ccd",
       "target": "29366ed1-ed34-4fa5-a64d-d0f4da875f22"
     },
     {
-      "id": "4257094f-6f55-4ec7-8f6d-0c43a5a836b0",
+      "id": "3a63eed8-13d3-4070-a894-e41100f9c48c",
       "type": "istar.DependencyLink",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "66e3f678-a770-4f9e-98d6-211467523ccd"
     },
     {
-      "id": "f63f4bd0-ee11-4dd8-b088-da9d013366c4",
+      "id": "a3c97fac-4ed8-46b9-854d-708f297a7a07",
       "type": "istar.DependencyLink",
       "source": "9f2bc044-ab4a-440a-b196-029898013e8f",
       "target": "29366ed1-ed34-4fa5-a64d-d0f4da875f22"
     },
     {
-      "id": "fb029f28-8fc4-4e90-a823-a6d16df78c21",
+      "id": "51de4f5e-e388-4c86-9307-c849f38c3676",
       "type": "istar.DependencyLink",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "9f2bc044-ab4a-440a-b196-029898013e8f"
     },
     {
-      "id": "00d298d7-4de1-488e-a47b-964b33a1cd98",
+      "id": "3de90696-36f1-40f0-ab44-7d161dc76789",
       "type": "istar.DependencyLink",
       "source": "ec85d361-ec58-4ebf-a8a2-532970593be1",
       "target": "bed51e58-5b0c-4d56-88c2-58fd7aefe531"
     },
     {
-      "id": "c55a839a-ed35-4c3c-a0fb-e11100152bd4",
+      "id": "60e7f935-9ff4-40b9-9356-2a1e5b3c72ac",
       "type": "istar.DependencyLink",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "ec85d361-ec58-4ebf-a8a2-532970593be1"
     },
     {
-      "id": "a485749e-1d47-4796-86ad-c8b8c927a197",
+      "id": "0ae25ef3-f4db-4f01-8595-3f23246f1ae0",
       "type": "istar.DependencyLink",
       "source": "9c2122a0-3a8d-45c2-a34d-85f67ab25b3a",
       "target": "bed51e58-5b0c-4d56-88c2-58fd7aefe531"
     },
     {
-      "id": "ef46b79b-57da-4a23-aee6-9af6f0a8aec8",
+      "id": "0bd0e0c3-27f2-47c8-b344-e609f8515d0f",
       "type": "istar.DependencyLink",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "9c2122a0-3a8d-45c2-a34d-85f67ab25b3a"
     },
     {
-      "id": "9bd2e84f-c5f8-4cfb-bc51-d76076b073e3",
+      "id": "7f44a67f-f62f-4402-93dd-c79872e6486a",
       "type": "istar.DependencyLink",
       "source": "a2beedb0-16c5-4006-9c75-d23db0fe1822",
       "target": "bed51e58-5b0c-4d56-88c2-58fd7aefe531"
     },
     {
-      "id": "d870881a-d862-4fc6-8318-513ed6fcaea9",
+      "id": "487d6bf8-17b3-454b-9de4-5a0e8be4d285",
       "type": "istar.DependencyLink",
       "source": "3081f075-4489-4c76-b796-95a6c703e46a",
       "target": "a2beedb0-16c5-4006-9c75-d23db0fe1822"
     },
     {
-      "id": "da171757-f00e-4d64-bd6d-381284c7792a",
+      "id": "dee54f99-a46b-4840-bf75-6e3aa8246c19",
       "type": "istar.DependencyLink",
       "source": "741f1b58-3213-4aff-b6bc-e1de21d1cd25",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
     {
-      "id": "d2df36bb-802b-49e1-8907-932e7494421c",
+      "id": "45bba732-412e-4c0a-a3ab-c3c15268f3c6",
       "type": "istar.DependencyLink",
       "source": "50106c12-d4d8-4782-a559-31c6452427a9",
       "target": "741f1b58-3213-4aff-b6bc-e1de21d1cd25"
     },
     {
-      "id": "ea339b07-df86-479d-b8fe-5623c0663154",
+      "id": "abdc7e6d-dc14-47d4-ae3b-297faf7a308a",
       "type": "istar.DependencyLink",
       "source": "806b7815-2e76-4475-9b46-40e4bfc4b4b4",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
     {
-      "id": "4298aa6b-9aea-4f18-b56e-76a720adea63",
+      "id": "98ec1b02-f805-43d9-a993-47825ae459fa",
       "type": "istar.DependencyLink",
       "source": "50106c12-d4d8-4782-a559-31c6452427a9",
       "target": "806b7815-2e76-4475-9b46-40e4bfc4b4b4"
     },
     {
-      "id": "1ea46966-15b7-4030-9e86-7ce67a8c9cbc",
+      "id": "50aabac6-bbff-4a74-99fe-ea68371a8778",
       "type": "istar.DependencyLink",
       "source": "b66a2498-693f-491a-82dd-c56df282028a",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
     {
-      "id": "87224ec3-ab8d-4088-ac4b-3fd5745db10f",
+      "id": "20c74bd7-9550-4964-922f-e447cce2ead4",
       "type": "istar.DependencyLink",
       "source": "50106c12-d4d8-4782-a559-31c6452427a9",
       "target": "b66a2498-693f-491a-82dd-c56df282028a"
     },
     {
-      "id": "8db5ff75-a281-4651-9758-b2330c3b110a",
+      "id": "2bbd7511-6e26-4938-ab82-71250966d819",
       "type": "istar.DependencyLink",
       "source": "d03f8164-a275-4ac2-90bd-3050f84b5b03",
       "target": "3081f075-4489-4c76-b796-95a6c703e46a"
     },
     {
-      "id": "b867de36-ae40-4f7a-9dd3-f2f805378e17",
+      "id": "551966b1-7bf0-4b71-ad24-4be495d3a52e",
       "type": "istar.DependencyLink",
       "source": "50106c12-d4d8-4782-a559-31c6452427a9",
       "target": "d03f8164-a275-4ac2-90bd-3050f84b5b03"
@@ -510,6 +753,38 @@
       "width": 150,
       "height": 46
     },
+    "be47bad0-c5d5-47c9-9ae8-7152d5c0fb0c": {
+      "width": 150,
+      "height": 46
+    },
+    "84876af2-f5aa-4ea7-95e2-0d80be5d0a17": {
+      "width": 150,
+      "height": 46
+    },
+    "ce9ff886-d8cb-4e46-b3fb-7d6670a51d8a": {
+      "width": 150,
+      "height": 70
+    },
+    "1b6b0004-ea9f-4429-b3d1-a25c334a2730": {
+      "width": 150,
+      "height": 70
+    },
+    "7627ea14-3f06-449d-9b32-2921cc41cd84": {
+      "width": 160,
+      "height": 56
+    },
+    "e3afe9ac-26df-47f0-9cfd-2afac6ffe276": {
+      "width": 150,
+      "height": 46
+    },
+    "979d023b-bfd3-4884-8893-7dc0997d9eaf": {
+      "width": 150,
+      "height": 70
+    },
+    "975bb483-a378-4fc2-80f8-a05fe3897f78": {
+      "width": 150,
+      "height": 70
+    },
     "50106c12-d4d8-4782-a559-31c6452427a9": {
       "collapsed": true
     },
@@ -528,13 +803,13 @@
   },
   "tool": "pistar.2.1.0",
   "istar": "2.0",
-  "saveDate": "Thu, 19 Nov 2026 20:22:44 GMT",
+  "saveDate": "Tue, 08 Dec 2026 20:58:52 GMT",
   "diagram": {
-    "width": 1900,
+    "width": 2100,
     "height": 1250,
     "name": "BRFN iStar SD - multi-vendor ordering, fulfilment and weekly settlement",
     "customProperties": {
-      "Description": "Strategic Dependency model (iStar 2.0 / piStar). Scope: customer multi-vendor ordering and checkout; producer fulfilment and weekly settlement."
+      "Description": "Strategic Dependency model (iStar 2.0 / piStar). Scope: customer multi-vendor ordering and checkout; producer fulfilment and weekly settlement. Includes dependencies added from the legal, ethical, social and professional shortlist."
     }
   }
 }
