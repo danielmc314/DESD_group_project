@@ -6,7 +6,7 @@ Project manager for sprint 2: Daniel mcnamara
 
 ## Sprint Objectives
 
-complete and integrate both major functionalities in Camunda, demonstrate successfull end to end executing, and ensure all models and documentation are ready for the final review
+complete and integrate both major functionalities in Camunda, demonstrate successful end to end executing, and ensure all models and documentation are ready for the final review
 
 
 ## Unfinished tasks from sprint two
@@ -15,9 +15,9 @@ the following tasks where not finished during sprint 2 and need to be completed 
 
 | Task | Owner | Due Date | Status | Review Notes|
 |---|---|---|---|---|
-|Complete SD model | John Robinson | | Review | |
-|Complete SR model | John Robinson | | Review | |
-|complete second functionality operational model| | | Not started | |
+|Complete SD model | John Robinson | | completed |documentation only lists 10 of the 16 dependency in the piStar |
+|Complete SR model | John Robinson | | completed | |
+|complete second functionality operational model| | completed| Not started | |
 
 ## Sprint 3 Tasks
 
@@ -28,13 +28,13 @@ the following tasks where not finished during sprint 2 and need to be completed 
 | implement and test second functionality in camunda | Wayne Tong | | In progress | |
 | verify camunda forms and user interactions | | | Not Started | |
 | test alternate paths and exception handling| Wayne Tong | | In progress | |
-| Verify all models, Forms and code are committed to github | Daniel Mcnamara | | Not Started | | 
+| Verify all models, Forms and code are committed to github | Daniel Mcnamara | | in progress | | 
 | Test both functionalitys end to end | all members | | Not started | |
 | Complete README and other documentation| John Robinson | | in progress | |
 | Prepare for final demonstration | all members | | Not started | |
 | complete contribution matrix | All members | | Not started | |
 | Test BPMN process and validate test scenarios | Zay Yar Kyaw | | In Progress | |
-| final project review | Daniel mcnamara | | Not started | |
+| final project review | Daniel mcnamara | | in progress | |
 
 ## Task Status Definitions 
 - Not Started: work has not begun.
