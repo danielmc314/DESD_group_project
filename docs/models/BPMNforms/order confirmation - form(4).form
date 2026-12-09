@@ -1,0 +1,195 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "dba495b"
+  },
+  "schemaVersion": 19,
+  "id": "Form_0lcj5c9",
+  "components": [
+    {
+      "label": "Group",
+      "components": [
+        {
+          "label": "Group",
+          "components": [
+            {
+              "type": "table",
+              "layout": {
+                "row": "Row_1fc8sek",
+                "columns": null
+              },
+              "label": "order details",
+              "dataSource": "=orderLines",
+              "rowCount": 10,
+              "id": "Field_07utwg6",
+              "columns": [
+                {
+                  "key": "productId",
+                  "label": "product id"
+                },
+                {
+                  "key": "productName",
+                  "label": "Product name"
+                },
+                {
+                  "key": "quantity",
+                  "label": "Quantity"
+                },
+                {
+                  "key": "unitPrice",
+                  "label": "Price per item"
+                },
+                {
+                  "key": "lineTotal",
+                  "label": "Total"
+                }
+              ]
+            },
+            {
+              "label": "name",
+              "type": "textfield",
+              "layout": {
+                "row": "Row_0yxh515",
+                "columns": null
+              },
+              "id": "Field_1blymix",
+              "key": "customerName",
+              "validate": {
+                "required": true
+              }
+            },
+            {
+              "label": "email",
+              "type": "textfield",
+              "layout": {
+                "row": "Row_1c3zi7x",
+                "columns": null
+              },
+              "id": "Field_1odp4ke",
+              "key": "customerEmail",
+              "validate": {
+                "required": true
+              }
+            },
+            {
+              "label": "fulfilment method",
+              "values": [
+                {
+                  "label": "delivery",
+                  "value": "DELIVERY"
+                },
+                {
+                  "label": "collection",
+                  "value": "COLLECTION"
+                }
+              ],
+              "type": "radio",
+              "layout": {
+                "row": "Row_09yjvk3",
+                "columns": null
+              },
+              "id": "Field_1p3mybi",
+              "key": "fulfilmentMethod"
+            }
+          ],
+          "showOutline": true,
+          "type": "group",
+          "layout": {
+            "row": "Row_172oxhy",
+            "columns": null
+          },
+          "id": "Field_005dqbs"
+        },
+        {
+          "label": "",
+          "components": [
+            {
+              "label": "city",
+              "type": "textfield",
+              "layout": {
+                "row": "Row_0ft3x3k",
+                "columns": null
+              },
+              "id": "Field_02e84e9",
+              "key": "city"
+            },
+            {
+              "label": "address line 1",
+              "type": "textfield",
+              "layout": {
+                "row": "Row_0ft3x3k",
+                "columns": null
+              },
+              "id": "Field_1b76eil",
+              "key": "addressLine1"
+            },
+            {
+              "label": "address line 2",
+              "type": "textfield",
+              "layout": {
+                "row": "Row_0ft3x3k",
+                "columns": null
+              },
+              "id": "Field_15ef13u",
+              "key": "addressLine2"
+            },
+            {
+              "label": "postcode",
+              "type": "textfield",
+              "layout": {
+                "row": "Row_0ft3x3k",
+                "columns": null
+              },
+              "id": "Field_0tymio9",
+              "key": "postcode"
+            }
+          ],
+          "showOutline": true,
+          "type": "group",
+          "layout": {
+            "row": "Row_1wqcrp3",
+            "columns": null
+          },
+          "id": "Field_13xvh0o",
+          "conditional": {
+            "hide": "=fulfilmentMethod != \"DELIVERY\""
+          }
+        },
+        {
+          "label": "confirm order",
+          "values": [
+            {
+              "label": "confirm order",
+              "value": "confirm"
+            },
+            {
+              "label": "cancel order",
+              "value": "cancel"
+            }
+          ],
+          "type": "radio",
+          "layout": {
+            "row": "Row_0l1ue4n",
+            "columns": null
+          },
+          "id": "Field_1fsow4t",
+          "key": "confirmOrder",
+          "properties": { },
+          "validate": {
+            "required": true
+          }
+        }
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_0rp0x19",
+        "columns": null
+      },
+      "id": "Field_0oai9pr"
+    }
+  ],
+  "type": "default"
+}
