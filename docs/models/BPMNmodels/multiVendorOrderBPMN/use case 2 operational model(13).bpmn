@@ -1,0 +1,1657 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ffa5534" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+  <bpmn:collaboration id="Collaboration_1fgnjub">
+    <bpmn:participant id="Participant_1x3pfan" name="BFRN marcketplace" processRef="Process_01ogrbm" />
+    <bpmn:participant id="Participant_1ozdx22" name="customer" processRef="Process_18mlly9" />
+    <bpmn:participant id="Participant_0rbq33i" name="vendors">
+      <bpmn:participantMultiplicity />
+    </bpmn:participant>
+    <bpmn:participant id="Participant_0ovxbey" name="payment service" processRef="Process_17a84gp" />
+    <bpmn:messageFlow id="Flow_1plgwyj" sourceRef="Activity_10mlcxe" targetRef="Event_0myv74p" />
+    <bpmn:messageFlow id="Flow_16yyyq1" sourceRef="Activity_15q7iao" targetRef="Activity_1eh4v7m" />
+    <bpmn:messageFlow id="Flow_10jwc78" sourceRef="Activity_1aidbss" targetRef="Event_0cscz4d" />
+    <bpmn:messageFlow id="Flow_1vl5gwe" sourceRef="Activity_14cbruj" targetRef="Event_1wlvcvz" />
+    <bpmn:messageFlow id="Flow_0ba2vaj" sourceRef="Activity_1apc949" targetRef="Event_1f6ydga" />
+    <bpmn:messageFlow id="Flow_07hrw12" sourceRef="Activity_02mda3y" targetRef="Event_0h5g0rw" />
+    <bpmn:messageFlow id="Flow_13s4sv1" sourceRef="Activity_17qle3n" targetRef="Event_1chc3q4" />
+    <bpmn:messageFlow id="Flow_1cfeqcb" sourceRef="Event_13x5sng" targetRef="Event_1inzxli" />
+    <bpmn:messageFlow id="Flow_1xqje32" sourceRef="Event_0yyxtj1" targetRef="Event_0p5ud49" />
+    <bpmn:messageFlow id="Flow_05gb9hz" sourceRef="Activity_1qon1aj" targetRef="Event_14cychg" />
+    <bpmn:messageFlow id="Flow_0s4coml" sourceRef="Activity_1hidq05" targetRef="Event_18onoji" />
+    <bpmn:messageFlow id="Flow_1ar8370" sourceRef="Activity_13r8l2g" targetRef="Event_0rt7wpy" />
+    <bpmn:messageFlow id="Flow_17j5zej" sourceRef="orderDetails" targetRef="Event_001b88v" />
+    <bpmn:messageFlow id="Flow_1x6tw3p" sourceRef="Activity_0aqak0n" targetRef="Participant_0rbq33i" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_01ogrbm" name="use case 2 marketplace pool" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_1dmu5pg">
+      <bpmn:lane id="Lane_0011ng6" name="payment process">
+        <bpmn:flowNodeRef>Event_0gq4pvn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1ugxscd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1inzxli</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_19nwb63</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_02mda3y</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1qon1aj</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_16ij2vu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0aqak0n</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_13ba7rw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0941pfx</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1acphwk" name="order validation">
+        <bpmn:flowNodeRef>Activity_10mlcxe</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_01ks6ae</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1nwwgp4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0utyuso</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1eh4v7m</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1bzgua6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1wlvcvz</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_13y2oqu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1aidbss</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_06ptfbo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1ycq2ig</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1f6ydga</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_18onoji</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_13r8l2g</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0icm7aq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_001b88v</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1u1t45v</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0g2c1v0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_153thcw</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:sendTask id="Activity_10mlcxe" name="tell customer order invalid" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="orderInvalid" target="messageName" />
+          <zeebe:input source="=customerOrder.orderId" target="correlationKey" />
+          <zeebe:input source="={unavailableItems: unavailableItems, message: &#34;some items are unavailable please amend order&#34;}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_026oxek</bpmn:incoming>
+      <bpmn:outgoing>Flow_0e8ed0v</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:exclusiveGateway id="Gateway_01ks6ae" name="is order valid">
+      <bpmn:incoming>Flow_0nhw66y</bpmn:incoming>
+      <bpmn:outgoing>Flow_026oxek</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0leymwe</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_0gq4pvn" name="end process">
+      <bpmn:incoming>Flow_0g9ua0n</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_1ugxscd" name="payment result">
+      <bpmn:incoming>Flow_0fde6cl</bpmn:incoming>
+      <bpmn:outgoing>Flow_1sni3hm</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0k5uvs8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0ydqcvp</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0950iq7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:subProcess id="Activity_0941pfx" name="record successful order">
+      <bpmn:incoming>Flow_0k5uvs8</bpmn:incoming>
+      <bpmn:outgoing>Flow_0jjnghf</bpmn:outgoing>
+      <bpmn:startEvent id="Event_09l1kay">
+        <bpmn:outgoing>Flow_12kr7sz</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:sequenceFlow id="Flow_12kr7sz" sourceRef="Event_09l1kay" targetRef="Activity_13m83n1" />
+      <bpmn:serviceTask id="Activity_13m83n1" name="create order record">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="record-order" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_12kr7sz</bpmn:incoming>
+        <bpmn:outgoing>Flow_12er75c</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:sequenceFlow id="Flow_12er75c" sourceRef="Activity_13m83n1" targetRef="Activity_1g4whu8" />
+      <bpmn:serviceTask id="Activity_1g4whu8" name="update product inventory">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="update-inventory" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_12er75c</bpmn:incoming>
+        <bpmn:outgoing>Flow_1jf3nq6</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:sequenceFlow id="Flow_1jf3nq6" sourceRef="Activity_1g4whu8" targetRef="Activity_1gxddjh" />
+      <bpmn:endEvent id="Event_0awucqq">
+        <bpmn:incoming>Flow_0ssyk0e</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_0ssyk0e" sourceRef="Activity_1gxddjh" targetRef="Event_0awucqq" />
+      <bpmn:serviceTask id="Activity_1gxddjh" name="record vendor payments">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="record-vendor-payments" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1jf3nq6</bpmn:incoming>
+        <bpmn:outgoing>Flow_0ssyk0e</bpmn:outgoing>
+      </bpmn:serviceTask>
+    </bpmn:subProcess>
+    <bpmn:scriptTask id="Activity_1nwwgp4" name="update order with amended order">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=context put(customerOrder, &#34;orderItems&#34;, amendedOrder)" resultVariable="customerOrder" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0h7o0mr</bpmn:incoming>
+      <bpmn:outgoing>Flow_1rf6z4u</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:serviceTask id="Activity_0utyuso" name="retrieve inventory from MySQL">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="load-inventory" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_148a6ii</bpmn:incoming>
+      <bpmn:outgoing>Flow_1mqlaka</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:subProcess id="Activity_0g2c1v0" name="validate order">
+      <bpmn:extensionElements>
+        <zeebe:ioMapping>
+          <zeebe:output source="=orderValidity" target="orderValidity" />
+          <zeebe:output source="=unavailableItems" target="unavailableItems" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1mqlaka</bpmn:incoming>
+      <bpmn:outgoing>Flow_0nhw66y</bpmn:outgoing>
+      <bpmn:startEvent id="Event_1196rth" name="start validity check">
+        <bpmn:outgoing>Flow_0bxfe95</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:endEvent id="Event_06rm97f" name="finish subprocess">
+        <bpmn:extensionElements />
+        <bpmn:incoming>Flow_1kg08ea</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:scriptTask id="Activity_0gdbqgt" name="check product stock and availability">
+        <bpmn:extensionElements>
+          <zeebe:script expression="=&#10;&#10;for item in customerOrder.orderItems return&#10;{&#10;  productId: item.productId,&#10;  requestedQuantity: item.requestedQuantity,&#10;  stockAvailable:&#10;    some vendor in inventory satisfies&#10;      (some product in vendor.products satisfies&#10;        product.productId = item.productId&#10;        and product.availableStock &#62;= item.requestedQuantity&#10;        and item.requestedQuantity &#62; 0)&#10;}&#10;" resultVariable="itemAvailability" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0bxfe95</bpmn:incoming>
+        <bpmn:outgoing>Flow_0iflr8j</bpmn:outgoing>
+      </bpmn:scriptTask>
+      <bpmn:scriptTask id="Activity_1udgpxw" name="generate list of unavailable items">
+        <bpmn:extensionElements>
+          <zeebe:script expression="=dateValidity[&#10;    stockAvailable != true&#10;    or dateValid != true&#10;]&#10;&#10;" resultVariable="unavailableItems" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_03bl7rt</bpmn:incoming>
+        <bpmn:outgoing>Flow_01bva2c</bpmn:outgoing>
+      </bpmn:scriptTask>
+      <bpmn:scriptTask id="Activity_01v6nn4" name="record order validation results">
+        <bpmn:extensionElements>
+          <zeebe:script expression="=count(customerOrder.orderItems) &#62; 0&#10;and count(unavailableItems) = 0&#10;and date(customerOrder.requestedFulfilmentDate)&#10;    &#62;= date(customerOrder.orderDate) + duration(&#34;P2D&#34;)&#10;" resultVariable="orderValidity" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_01bva2c</bpmn:incoming>
+        <bpmn:outgoing>Flow_1kg08ea</bpmn:outgoing>
+      </bpmn:scriptTask>
+      <bpmn:scriptTask id="Activity_1e5o4a7" name="check expiry dates">
+        <bpmn:extensionElements>
+          <zeebe:script expression="=&#10;&#10;for item in itemAvailability return&#10;{&#10;  productId: item.productId,&#10;  requestedQuantity: item.requestedQuantity,&#10;  stockAvailable: item.stockAvailable,&#10;&#10;  dateValid:&#10;    some vendor in inventory satisfies&#10;      (some product in vendor.products satisfies&#10;        product.productId = item.productId&#10;        and product.bestBeforeDate != null&#10;        and date(product.bestBeforeDate) &#62;=&#10;            date(customerOrder.requestedFulfilmentDate))&#10;}&#10;" resultVariable="dateValidity" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0iflr8j</bpmn:incoming>
+        <bpmn:outgoing>Flow_03bl7rt</bpmn:outgoing>
+      </bpmn:scriptTask>
+      <bpmn:sequenceFlow id="Flow_0bxfe95" sourceRef="Event_1196rth" targetRef="Activity_0gdbqgt" />
+      <bpmn:sequenceFlow id="Flow_1kg08ea" sourceRef="Activity_01v6nn4" targetRef="Event_06rm97f" />
+      <bpmn:sequenceFlow id="Flow_0iflr8j" sourceRef="Activity_0gdbqgt" targetRef="Activity_1e5o4a7" />
+      <bpmn:sequenceFlow id="Flow_03bl7rt" sourceRef="Activity_1e5o4a7" targetRef="Activity_1udgpxw" />
+      <bpmn:sequenceFlow id="Flow_01bva2c" sourceRef="Activity_1udgpxw" targetRef="Activity_01v6nn4" />
+    </bpmn:subProcess>
+    <bpmn:receiveTask id="Activity_1eh4v7m" name="receive amended order" messageRef="Message_3kb7ic7">
+      <bpmn:incoming>Flow_0e8ed0v</bpmn:incoming>
+      <bpmn:outgoing>Flow_0h7o0mr</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:eventBasedGateway id="Gateway_1bzgua6" name="wait for cancellation or confirmation">
+      <bpmn:incoming>Flow_1l3epzi</bpmn:incoming>
+      <bpmn:outgoing>Flow_0guu4ka</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1fbkfyz</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="Event_1wlvcvz" name="receive cancellation request">
+      <bpmn:incoming>Flow_0guu4ka</bpmn:incoming>
+      <bpmn:outgoing>Flow_0tt5q6d</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_047s2kd" messageRef="Message_07iaqge" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="Event_13y2oqu" name="end event/ order cancelled">
+      <bpmn:incoming>Flow_0tt5q6d</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="Activity_1aidbss" name="send order summary" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="orderValid" target="messageName" />
+          <zeebe:input source="=customerOrder.orderId" target="correlationKey" />
+          <zeebe:input source="={&#10;    customerOrder: customerOrder,&#10;    orderLines: orderLines,&#10;    orderTotal: orderTotal,&#10;    multiVendorOrder: multiVendorOrder&#10;}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_13lh4qs</bpmn:incoming>
+      <bpmn:outgoing>Flow_1l3epzi</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:scriptTask id="Activity_06ptfbo" name="calculate orderTotal">
+      <bpmn:extensionElements>
+        <zeebe:script expression="= round half up(sum(vendorPayments.subtotal), 2)" resultVariable="orderTotal" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0iunqwy</bpmn:incoming>
+      <bpmn:outgoing>Flow_13lh4qs</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="Activity_1ycq2ig" name="calculate commision">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=&#10; (for vendor in inventory return {&#10;    vendorId: vendor.vendorId,&#10;    vendorName: vendor.vendorName,&#10;&#10;    subtotal: sum(&#10;        for orderItem in customerOrder.orderItems&#10;        return sum(&#10;            for product in vendor.products&#10;            return&#10;                if product.productId = orderItem.productId&#10;                then orderItem.requestedQuantity * product.price&#10;                else 0&#10;        )&#10;    ),&#10;&#10;    commission: round half up(subtotal * 0.05, 2),&#10;&#10;    payout: round half up(subtotal - commission, 2)&#10;})[subtotal &#62; 0]&#10;" resultVariable="vendorPayments" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_132f4jb</bpmn:incoming>
+      <bpmn:outgoing>Flow_0iunqwy</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:subProcess id="Activity_153thcw" name="create multi-vendor order">
+      <bpmn:incoming>Flow_0leymwe</bpmn:incoming>
+      <bpmn:outgoing>Flow_132f4jb</bpmn:outgoing>
+      <bpmn:startEvent id="Event_1bz464e" name="start multi-vendor order creation">
+        <bpmn:outgoing>Flow_17fw6pv</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:scriptTask id="Activity_02thd9q" name="retrieve ordered product details">
+        <bpmn:extensionElements>
+          <zeebe:script expression="=&#10;flatten(&#10;  for orderItem in customerOrder.orderItems return&#10;    for vendor in inventory return&#10;      for product in vendor.products return&#10;        if product.productId = orderItem.productId&#10;        then [&#10;          {&#10;            productId: product.productId,&#10;            productName: product.productName,&#10;            vendorId: vendor.vendorId,&#10;            vendorName: vendor.vendorName,&#10;            quantity: orderItem.requestedQuantity,&#10;            unitPrice: product.price,&#10;            lineTotal: product.price * orderItem.requestedQuantity&#10;          }&#10;        ]&#10;        else []&#10;)&#10;" resultVariable="orderLines" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_17fw6pv</bpmn:incoming>
+        <bpmn:outgoing>Flow_12kh6zi</bpmn:outgoing>
+      </bpmn:scriptTask>
+      <bpmn:scriptTask id="Activity_0x4nxif" name="group order items by vendorId">
+        <bpmn:extensionElements>
+          <zeebe:script expression="=&#10;for id in distinct values(orderLines.vendorId) return&#10;{&#10;  vendorId: id,&#10;  vendorName:&#10;    flatten(&#10;      for line in orderLines return&#10;        if line.vendorId = id&#10;        then [line.vendorName]&#10;        else []&#10;    )[1],&#10;  items:&#10;    flatten(&#10;      for line in orderLines return&#10;        if line.vendorId = id&#10;        then [line]&#10;        else []&#10;    )&#10;}&#10;&#10;" resultVariable="groupedByVendor" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_12kh6zi</bpmn:incoming>
+        <bpmn:outgoing>Flow_0jp2llk</bpmn:outgoing>
+      </bpmn:scriptTask>
+      <bpmn:scriptTask id="Activity_0lu4udm" name="calculate totals for each vendor">
+        <bpmn:extensionElements>
+          <zeebe:script expression="={&#10;  vendorTotals:&#10;    for vendor in groupedByVendor return&#10;    {&#10;      vendorId: vendor.vendorId,&#10;      vendorName: vendor.vendorName,&#10;      subtotal: sum(vendor.items.lineTotal)&#10;    },&#10;&#10;  orderTotal:&#10;    sum(&#10;      for vendor in groupedByVendor return&#10;        sum(vendor.items.lineTotal)&#10;    )&#10;}" resultVariable="vendorTotals" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0jp2llk</bpmn:incoming>
+        <bpmn:outgoing>Flow_18537qc</bpmn:outgoing>
+      </bpmn:scriptTask>
+      <bpmn:scriptTask id="Activity_088s4sd" name="build final multi-vendor order">
+        <bpmn:extensionElements>
+          <zeebe:script expression="=&#10;{&#10;  orderId: customerOrder.orderId,&#10;  customerId: customerOrder.customerId,&#10;  orderDate: customerOrder.orderDate,&#10;  requestedFulfilmentDate: customerOrder.requestedFulfilmentDate,&#10;  fulfilmentMethod: customerOrder.fulfilmentMethod,&#10;&#10;  vendorOrders: groupedByVendor,&#10;&#10;  vendorTotals: vendorTotals.vendorTotals,&#10;&#10;  orderTotal: vendorTotals.orderTotal,&#10;&#10;  orderStatus: &#34;Pending Payment&#34;&#10;}" resultVariable="multiVendorOrder" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_18537qc</bpmn:incoming>
+        <bpmn:outgoing>Flow_019au3y</bpmn:outgoing>
+      </bpmn:scriptTask>
+      <bpmn:sequenceFlow id="Flow_17fw6pv" sourceRef="Event_1bz464e" targetRef="Activity_02thd9q" />
+      <bpmn:sequenceFlow id="Flow_12kh6zi" sourceRef="Activity_02thd9q" targetRef="Activity_0x4nxif" />
+      <bpmn:sequenceFlow id="Flow_0jp2llk" sourceRef="Activity_0x4nxif" targetRef="Activity_0lu4udm" />
+      <bpmn:sequenceFlow id="Flow_18537qc" sourceRef="Activity_0lu4udm" targetRef="Activity_088s4sd" />
+      <bpmn:endEvent id="Event_1rm1aev" name="subprocess finished">
+        <bpmn:incoming>Flow_019au3y</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_019au3y" sourceRef="Activity_088s4sd" targetRef="Event_1rm1aev" />
+    </bpmn:subProcess>
+    <bpmn:intermediateCatchEvent id="Event_1inzxli" name="wait for payment results">
+      <bpmn:incoming>Flow_1ywfbzw</bpmn:incoming>
+      <bpmn:outgoing>Flow_0fde6cl</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1pg3qvs" messageRef="Message_1iuijtl" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="Gateway_19nwb63">
+      <bpmn:incoming>Flow_1shozbi</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ywfbzw</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Activity_02mda3y" name="request customer payment" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="requestPaymentProcess" target="messageName" />
+          <zeebe:input source="=customerOrder.orderId" target="correlationKey" />
+          <zeebe:input source="={&#10;  orderId: customerOrder.orderId,&#10;  orderTotal: orderTotal&#10;}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1kdrzn1</bpmn:incoming>
+      <bpmn:outgoing>Flow_1shozbi</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="Event_1f6ydga" name="receive confirmation">
+      <bpmn:incoming>Flow_1fbkfyz</bpmn:incoming>
+      <bpmn:outgoing>Flow_1kdrzn1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0fnsfyy" messageRef="Message_0dbpsj2" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sendTask id="Activity_1qon1aj" name="send payment outcome to customer" zeebe:modelerTemplate="Template_190a0q1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="paymentOutcomeCustomer" target="messageName" />
+          <zeebe:input source="=customerOrder.orderId" target="correlationKey" />
+          <zeebe:input source="={paymentOutcome: paymentOutcome}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0apzbw5</bpmn:incoming>
+      <bpmn:outgoing>Flow_0g9ua0n</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:startEvent id="Event_18onoji" name="receive inventory request">
+      <bpmn:outgoing>Flow_1juc1a8</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0flcs5b" messageRef="Message_3oi0uko" />
+    </bpmn:startEvent>
+    <bpmn:sendTask id="Activity_13r8l2g" name="send inventory to customer" zeebe:modelerTemplate="Template_190a0q1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="sendProductCatalogue" target="messageName" />
+          <zeebe:input source="=orderId" target="correlationKey" />
+          <zeebe:input source="={&#10;    productCatalogue: flatten(&#10;        for vendor in inventory return&#10;            for product in vendor.products return&#10;            {&#10;                productId: product.productId,&#10;                productName: product.productName,&#10;                vendorName: vendor.vendorName,&#10;                price: product.price,&#10;                availableStock: product.availableStock,&#10;                bestBeforeDate: product.bestBeforeDate,&#10;                requestedQuantity: 0&#10;            }&#10;    )&#10;}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0w98njk</bpmn:incoming>
+      <bpmn:outgoing>Flow_1p3e4lw</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:serviceTask id="Activity_0icm7aq" name="retrieve inventory from mySQL">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="load-inventory" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1juc1a8</bpmn:incoming>
+      <bpmn:outgoing>Flow_0w98njk</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="Event_001b88v" name="wsait for customer order">
+      <bpmn:incoming>Flow_1p3e4lw</bpmn:incoming>
+      <bpmn:outgoing>Flow_11ysy5w</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_05m2rj9" messageRef="Message_3csupf2" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="Gateway_1u1t45v">
+      <bpmn:incoming>Flow_1rf6z4u</bpmn:incoming>
+      <bpmn:incoming>Flow_11ysy5w</bpmn:incoming>
+      <bpmn:outgoing>Flow_148a6ii</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_16ij2vu">
+      <bpmn:incoming>Flow_0xh161r</bpmn:incoming>
+      <bpmn:incoming>Flow_0ydqcvp</bpmn:incoming>
+      <bpmn:incoming>Flow_1sni3hm</bpmn:incoming>
+      <bpmn:incoming>Flow_0950iq7</bpmn:incoming>
+      <bpmn:outgoing>Flow_0apzbw5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Activity_0aqak0n" name="send order details to vendors" zeebe:modelerTemplate="Template_190a0q1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="sendVendorOrders" target="messageName" />
+          <zeebe:input source="vendorOrder.vendorOrderId" target="correlationKey" />
+          <zeebe:input source="={vendorOrder: vendorOrder}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_00vmkcz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0xh161r</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics>
+        <bpmn:extensionElements>
+          <zeebe:loopCharacteristics inputCollection="=vendorOrders" inputElement="vendorOrder" />
+        </bpmn:extensionElements>
+      </bpmn:multiInstanceLoopCharacteristics>
+    </bpmn:sendTask>
+    <bpmn:scriptTask id="Activity_13ba7rw" name="preper vendor orders">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=for vendor in groupedByVendor return&#10;{&#10;    orderId: customerOrder.orderId,&#10;    vendorId: vendor.vendorId,&#10;    vendorName: vendor.vendorName,&#10;&#10;    customerName: customerName,&#10;    customerEmail: customerEmail,&#10;&#10;    orderDate: customerOrder.orderDate,&#10;    requestedFulfilmentDate:&#10;        customerOrder.requestedFulfilmentDate,&#10;&#10;    fulfilmentMethod: fulfilmentMethod,&#10;    deliveryAddress: deliveryAddress,&#10;&#10;    orderItems: vendor.items,&#10;&#10;    subtotal: sum(vendor.items.lineTotal),&#10;&#10;    commission:&#10;        vendorPayments[vendorId = vendor.vendorId][1].commission,&#10;&#10;    payout:&#10;        vendorPayments[vendorId = vendor.vendorId][1].payout,&#10;&#10;    paymentSuccessful: paymentSuccessful,&#10;&#10;    vendorOrderId:&#10;        customerOrder.orderId + &#34;-&#34; + string(vendor.vendorId)&#10;}" resultVariable="vendorOrders" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0jjnghf</bpmn:incoming>
+      <bpmn:outgoing>Flow_00vmkcz</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="Flow_026oxek" name="no" sourceRef="Gateway_01ks6ae" targetRef="Activity_10mlcxe">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=orderValidity = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0e8ed0v" sourceRef="Activity_10mlcxe" targetRef="Activity_1eh4v7m" />
+    <bpmn:sequenceFlow id="Flow_0nhw66y" sourceRef="Activity_0g2c1v0" targetRef="Gateway_01ks6ae" />
+    <bpmn:sequenceFlow id="Flow_0leymwe" sourceRef="Gateway_01ks6ae" targetRef="Activity_153thcw">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=orderValidity = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0g9ua0n" sourceRef="Activity_1qon1aj" targetRef="Event_0gq4pvn" />
+    <bpmn:sequenceFlow id="Flow_0fde6cl" sourceRef="Event_1inzxli" targetRef="Gateway_1ugxscd" />
+    <bpmn:sequenceFlow id="Flow_1sni3hm" sourceRef="Gateway_1ugxscd" targetRef="Gateway_16ij2vu">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=paymentOutcome = "SERVICE_FAILURE"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0k5uvs8" name="successful" sourceRef="Gateway_1ugxscd" targetRef="Activity_0941pfx">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=paymentOutcome = "SUCCESS"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0ydqcvp" sourceRef="Gateway_1ugxscd" targetRef="Gateway_16ij2vu">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=paymentOutcome = "DECLINED"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0950iq7" sourceRef="Gateway_1ugxscd" targetRef="Gateway_16ij2vu">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=paymentOutcome = "SERVICE_FAILURE"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0jjnghf" sourceRef="Activity_0941pfx" targetRef="Activity_13ba7rw" />
+    <bpmn:sequenceFlow id="Flow_0h7o0mr" sourceRef="Activity_1eh4v7m" targetRef="Activity_1nwwgp4" />
+    <bpmn:sequenceFlow id="Flow_1rf6z4u" sourceRef="Activity_1nwwgp4" targetRef="Gateway_1u1t45v" />
+    <bpmn:sequenceFlow id="Flow_148a6ii" sourceRef="Gateway_1u1t45v" targetRef="Activity_0utyuso" />
+    <bpmn:sequenceFlow id="Flow_1mqlaka" sourceRef="Activity_0utyuso" targetRef="Activity_0g2c1v0" />
+    <bpmn:sequenceFlow id="Flow_1l3epzi" sourceRef="Activity_1aidbss" targetRef="Gateway_1bzgua6" />
+    <bpmn:sequenceFlow id="Flow_1fbkfyz" sourceRef="Gateway_1bzgua6" targetRef="Event_1f6ydga" />
+    <bpmn:sequenceFlow id="Flow_0guu4ka" sourceRef="Gateway_1bzgua6" targetRef="Event_1wlvcvz" />
+    <bpmn:sequenceFlow id="Flow_0tt5q6d" sourceRef="Event_1wlvcvz" targetRef="Event_13y2oqu" />
+    <bpmn:sequenceFlow id="Flow_13lh4qs" sourceRef="Activity_06ptfbo" targetRef="Activity_1aidbss" />
+    <bpmn:sequenceFlow id="Flow_0iunqwy" sourceRef="Activity_1ycq2ig" targetRef="Activity_06ptfbo" />
+    <bpmn:sequenceFlow id="Flow_132f4jb" sourceRef="Activity_153thcw" targetRef="Activity_1ycq2ig" />
+    <bpmn:sequenceFlow id="Flow_1ywfbzw" sourceRef="Gateway_19nwb63" targetRef="Event_1inzxli" />
+    <bpmn:sequenceFlow id="Flow_1shozbi" sourceRef="Activity_02mda3y" targetRef="Gateway_19nwb63" />
+    <bpmn:sequenceFlow id="Flow_1kdrzn1" sourceRef="Event_1f6ydga" targetRef="Activity_02mda3y" />
+    <bpmn:sequenceFlow id="Flow_0apzbw5" sourceRef="Gateway_16ij2vu" targetRef="Activity_1qon1aj" />
+    <bpmn:sequenceFlow id="Flow_1juc1a8" sourceRef="Event_18onoji" targetRef="Activity_0icm7aq" />
+    <bpmn:sequenceFlow id="Flow_0w98njk" sourceRef="Activity_0icm7aq" targetRef="Activity_13r8l2g" />
+    <bpmn:sequenceFlow id="Flow_1p3e4lw" sourceRef="Activity_13r8l2g" targetRef="Event_001b88v" />
+    <bpmn:sequenceFlow id="Flow_11ysy5w" sourceRef="Event_001b88v" targetRef="Gateway_1u1t45v" />
+    <bpmn:sequenceFlow id="Flow_0xh161r" sourceRef="Activity_0aqak0n" targetRef="Gateway_16ij2vu" />
+    <bpmn:sequenceFlow id="Flow_00vmkcz" sourceRef="Activity_13ba7rw" targetRef="Activity_0aqak0n" />
+  </bpmn:process>
+  <bpmn:process id="Process_18mlly9" name="use case 2 customer pool" isExecutable="true">
+    <bpmn:sendTask id="orderDetails" name="send order details to marketplace" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:ioMapping>
+          <zeebe:input source="customerOrderSubmitted" target="messageName" />
+          <zeebe:input source="=orderId" target="correlationKey" />
+          <zeebe:input source="={customerOrder: customerOrder}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0mcpk2h</bpmn:incoming>
+      <bpmn:outgoing>Flow_0r8y6bl</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_15q7iao" name="send amended order to marketplace" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="amendedOrder" target="messageName" />
+          <zeebe:input source="=customerOrder.orderId" target="correlationKey" />
+          <zeebe:input source="={amendedOrder: amendedOrder}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0boz5a0</bpmn:incoming>
+      <bpmn:outgoing>Flow_1e30pop</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="Activity_0pmmjqh" name="amend order">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="customer_order_form" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0gnzar9</bpmn:incoming>
+      <bpmn:outgoing>Flow_0boz5a0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="Activity_1apc949" name="send confirmation to marketplace" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="orderConfirmation" target="messageName" />
+          <zeebe:input source="=customerOrder.orderId" target="correlationKey" />
+          <zeebe:input source="= {&#10;    confirmOrder: confirmOrder,&#10;    customerName: customerName,&#10;    customerEmail: customerEmail,&#10;    fulfilmentMethod: fulfilmentMethod,&#10;    deliveryAddress: if fulfilmentMethod = &#34;DELIVERY&#34;&#10;        then {&#10;            addressLine1: addressLine1,&#10;            addressLine2: addressLine2,&#10;            city: city,&#10;            postcode: postcode&#10;        }&#10;        else null&#10;}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0jztoxb</bpmn:incoming>
+      <bpmn:outgoing>Flow_1gvkx8h</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:exclusiveGateway id="Gateway_12kpa6c">
+      <bpmn:incoming>Flow_0r8y6bl</bpmn:incoming>
+      <bpmn:incoming>Flow_1e30pop</bpmn:incoming>
+      <bpmn:outgoing>Flow_1pyee67</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_1go60z4" name="is order confirmed">
+      <bpmn:incoming>Flow_1brmqb4</bpmn:incoming>
+      <bpmn:outgoing>Flow_0jztoxb</bpmn:outgoing>
+      <bpmn:outgoing>Flow_157jo0t</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_0tb6syw" name="cancel order">
+      <bpmn:incoming>Flow_05bsggr</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="Activity_14cbruj" name="send order cancelation" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="cancelationRequest" target="messageName" />
+          <zeebe:input source="=customerOrder.orderId" target="correlationKey" />
+          <zeebe:input source="={confirmOrder: confirmOrder,&#10;customerName: customerName,&#10;customerEmail: customerEmail,&#10;fulfilmentMethod: fulfilmentMethod,&#10;deliveryAddress: if fulfilmentMethod = &#34;DELIVERY&#34;&#10;then {&#10;  addressLine1: addressLine1,&#10;  addressLine2: addressLine2,&#10;  city: city,&#10;  postcode: postcode&#10;}&#10;else null&#10;}&#10; &#10;  &#10;" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_157jo0t</bpmn:incoming>
+      <bpmn:outgoing>Flow_05bsggr</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="Activity_1n8k1t5" name="confirm or cancel order">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_0lcj5c9" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ty3blk</bpmn:incoming>
+      <bpmn:outgoing>Flow_1brmqb4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="Event_0cscz4d" name="revceive order valid response">
+      <bpmn:incoming>Flow_08zk1gj</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ty3blk</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1gzoaoh" messageRef="Message_3i4bd4t" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:eventBasedGateway id="Gateway_1y8wd40" name="wait for validity response">
+      <bpmn:incoming>Flow_1pyee67</bpmn:incoming>
+      <bpmn:outgoing>Flow_0o5786e</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08zk1gj</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="Event_0myv74p" name="receive amend order request">
+      <bpmn:incoming>Flow_0o5786e</bpmn:incoming>
+      <bpmn:outgoing>Flow_1uccu3e</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1dzocv1" messageRef="Message_0k09u7e" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:scriptTask id="Activity_0nyp16n" name="prepare Amended Order items">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=customerOrder.orderItems" resultVariable="amendedOrder" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1uccu3e</bpmn:incoming>
+      <bpmn:outgoing>Flow_0gnzar9</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:intermediateThrowEvent id="Event_0yyxtj1" name="confirm stripe checkout" zeebe:modelerTemplate="Template_1ozalv3" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="confirmCheckoutAttempt" target="messageName" />
+          <zeebe:input source="=customerOrder.orderId" target="correlationKey" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0btjz64</bpmn:incoming>
+      <bpmn:outgoing>Flow_1mvnc8s</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1eh0mow" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="Activity_1wysui0" name="open stripe checkout page">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_0bypdsl" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1haqhss</bpmn:incoming>
+      <bpmn:outgoing>Flow_0btjz64</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="Event_1chc3q4" name="wait for payment request">
+      <bpmn:incoming>Flow_1gvkx8h</bpmn:incoming>
+      <bpmn:outgoing>Flow_1haqhss</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_143gwua" messageRef="Message_0psdver" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Event_14cychg">
+      <bpmn:incoming>Flow_1mvnc8s</bpmn:incoming>
+      <bpmn:outgoing>Flow_0353p5b</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1hr9w0b" messageRef="Message_14rt1cv" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="Event_0hgbhwg" name="">
+      <bpmn:incoming>Flow_0o0vo5z</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Event_1jlehyl" name="start order">
+      <bpmn:outgoing>Flow_0ph8k9j</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:scriptTask id="Activity_11zsrev" name="generate unique order id">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=&#34;ORD-&#34; + uuid()" resultVariable="orderId" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0ph8k9j</bpmn:incoming>
+      <bpmn:outgoing>Flow_0q54i0a</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:sendTask id="Activity_1hidq05" name="request inventory" zeebe:modelerTemplate="Template_190a0q1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="requestInventory" target="messageName" />
+          <zeebe:input source="=orderId" target="correlationKey" />
+          <zeebe:input source="={orderId: orderId}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0q54i0a</bpmn:incoming>
+      <bpmn:outgoing>Flow_0uyf632</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="Event_0rt7wpy" name="recive inventory">
+      <bpmn:incoming>Flow_0uyf632</bpmn:incoming>
+      <bpmn:outgoing>Flow_1k3v4ha</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_04mcu7o" messageRef="Message_0uit8om" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Activity_1aa8esk" name="create order">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="create-order-1anwlkl" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1k3v4ha</bpmn:incoming>
+      <bpmn:outgoing>Flow_1lnkknx</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="Activity_0on6nce" name="construct customer order">
+      <bpmn:extensionElements>
+        <zeebe:script expression="={&#10;    orderId: orderId,&#10;    orderDate: string(today()),&#10;    requestedFulfilmentDate: requestedFulfilmentDate,&#10;&#10;    orderItems:&#10;        for product in productCatalogue[&#10;            requestedQuantity &#62; 0&#10;        ] return&#10;        {&#10;            productId: product.productId,&#10;            requestedQuantity: product.requestedQuantity&#10;        }&#10;}" resultVariable="customerOrder" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1lnkknx</bpmn:incoming>
+      <bpmn:outgoing>Flow_0mcpk2h</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:userTask id="Activity_135rg5d" name="view payment results">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1ppqgzl" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0353p5b</bpmn:incoming>
+      <bpmn:outgoing>Flow_0o0vo5z</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0mcpk2h" sourceRef="Activity_0on6nce" targetRef="orderDetails" />
+    <bpmn:sequenceFlow id="Flow_0r8y6bl" sourceRef="orderDetails" targetRef="Gateway_12kpa6c" />
+    <bpmn:sequenceFlow id="Flow_0boz5a0" sourceRef="Activity_0pmmjqh" targetRef="Activity_15q7iao" />
+    <bpmn:sequenceFlow id="Flow_1e30pop" sourceRef="Activity_15q7iao" targetRef="Gateway_12kpa6c" />
+    <bpmn:sequenceFlow id="Flow_0gnzar9" sourceRef="Activity_0nyp16n" targetRef="Activity_0pmmjqh" />
+    <bpmn:sequenceFlow id="Flow_0jztoxb" name="yes" sourceRef="Gateway_1go60z4" targetRef="Activity_1apc949">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=confirmOrder = "confirm"
+</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1gvkx8h" sourceRef="Activity_1apc949" targetRef="Event_1chc3q4" />
+    <bpmn:sequenceFlow id="Flow_1pyee67" sourceRef="Gateway_12kpa6c" targetRef="Gateway_1y8wd40" />
+    <bpmn:sequenceFlow id="Flow_1brmqb4" sourceRef="Activity_1n8k1t5" targetRef="Gateway_1go60z4" />
+    <bpmn:sequenceFlow id="Flow_157jo0t" name="no" sourceRef="Gateway_1go60z4" targetRef="Activity_14cbruj">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=confirmOrder = "cancel"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05bsggr" sourceRef="Activity_14cbruj" targetRef="Event_0tb6syw" />
+    <bpmn:sequenceFlow id="Flow_1ty3blk" sourceRef="Event_0cscz4d" targetRef="Activity_1n8k1t5" />
+    <bpmn:sequenceFlow id="Flow_08zk1gj" sourceRef="Gateway_1y8wd40" targetRef="Event_0cscz4d" />
+    <bpmn:sequenceFlow id="Flow_0o5786e" sourceRef="Gateway_1y8wd40" targetRef="Event_0myv74p" />
+    <bpmn:sequenceFlow id="Flow_1uccu3e" sourceRef="Event_0myv74p" targetRef="Activity_0nyp16n" />
+    <bpmn:sequenceFlow id="Flow_0btjz64" sourceRef="Activity_1wysui0" targetRef="Event_0yyxtj1" />
+    <bpmn:sequenceFlow id="Flow_1mvnc8s" sourceRef="Event_0yyxtj1" targetRef="Event_14cychg" />
+    <bpmn:sequenceFlow id="Flow_1haqhss" sourceRef="Event_1chc3q4" targetRef="Activity_1wysui0" />
+    <bpmn:sequenceFlow id="Flow_0353p5b" sourceRef="Event_14cychg" targetRef="Activity_135rg5d" />
+    <bpmn:sequenceFlow id="Flow_0o0vo5z" sourceRef="Activity_135rg5d" targetRef="Event_0hgbhwg" />
+    <bpmn:sequenceFlow id="Flow_0ph8k9j" sourceRef="Event_1jlehyl" targetRef="Activity_11zsrev" />
+    <bpmn:sequenceFlow id="Flow_0q54i0a" sourceRef="Activity_11zsrev" targetRef="Activity_1hidq05" />
+    <bpmn:sequenceFlow id="Flow_0uyf632" sourceRef="Activity_1hidq05" targetRef="Event_0rt7wpy" />
+    <bpmn:sequenceFlow id="Flow_1k3v4ha" sourceRef="Event_0rt7wpy" targetRef="Activity_1aa8esk" />
+    <bpmn:sequenceFlow id="Flow_1lnkknx" sourceRef="Activity_1aa8esk" targetRef="Activity_0on6nce" />
+  </bpmn:process>
+  <bpmn:message id="Message_34p83ej" name="paymentRetryDecision">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_27l8rq6" name="orderInformation" />
+  <bpmn:message id="Message_07iaqge" name="cancellationRequest">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=customerOrder.orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_1iuijtl" name="paymentResults">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=customerOrder.orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_0dbpsj2" name="orderConfirmation">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=customerOrder.orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_0j19pmt" name="vendorComfirmation">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_0k09u7e" name="orderInvalid">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=customerOrder.orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_3i4bd4t" name="orderValid">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=customerOrder.orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_0psdver" name="requestPaymentDetails">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=customerOrder.orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_2qfr3fs" name="paymentDeclined">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_2kds7go" name="orderProccessed">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_3csupf2" name="customerOrderSubmitted">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_3kb7ic7" name="amendedOrder">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=customerOrder.orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_3dari87" name="paymentServiceFailed">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:process id="Process_17a84gp" name="use case 2 payment service" isExecutable="true">
+    <bpmn:startEvent id="Event_0h5g0rw">
+      <bpmn:outgoing>Flow_1tofj17</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0bexp0j" messageRef="Message_015uc26" />
+    </bpmn:startEvent>
+    <bpmn:scriptTask id="Activity_0d3aq3j" name="initialize payment attempts">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=paymentAttempts = 0" resultVariable="paymentAttempts" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1tofj17</bpmn:incoming>
+      <bpmn:outgoing>Flow_1pl521e</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:serviceTask id="Activity_139dn0r" name="verify payment">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="verify-stripe-payment" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_15xona8</bpmn:incoming>
+      <bpmn:outgoing>Flow_0jy9vqy</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="Event_0p5ud49" name="wait for payment details">
+      <bpmn:incoming>Flow_13vdw11</bpmn:incoming>
+      <bpmn:outgoing>Flow_15xona8</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1i715nx" messageRef="Message_0rbqtb7" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sendTask id="Activity_17qle3n" name="send stripe checkout link" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="requestPaymentDetails" target="messageName" />
+          <zeebe:input source="=orderId" target="correlationKey" />
+          <zeebe:input source="= {&#10;  checkoutUrl: checkoutUrl,&#10;  checkoutSessionId: checkoutSessionId,&#10;   orderTotal: orderTotal,&#10;   paymentAttempts: paymentAttempts&#10;}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1anob93</bpmn:incoming>
+      <bpmn:outgoing>Flow_13vdw11</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:serviceTask id="Activity_19s6r1a" name="create stripe checkout session">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="create-stripe-checkout" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1pl521e</bpmn:incoming>
+      <bpmn:outgoing>Flow_1anob93</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_13x5sng" name="send payment result to marketplace" zeebe:modelerTemplate="Template_11nmh2u" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="paymentResults" target="messageName" />
+          <zeebe:input source="=orderId" target="correlationKey" />
+          <zeebe:input source="={&#10;  paymentSuccessful: paymentSuccessful,&#10;  paymentStatus: paymentStatus,&#10;  paymentReference: paymentReference,&#10;  paymentOutcome: paymentOutcome&#10;  &#10;}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+          <zeebe:input source="PT10M" target="correlationType.timeToLive" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0jy9vqy</bpmn:incoming>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0x5r0eo" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1tofj17" sourceRef="Event_0h5g0rw" targetRef="Activity_0d3aq3j" />
+    <bpmn:sequenceFlow id="Flow_1pl521e" sourceRef="Activity_0d3aq3j" targetRef="Activity_19s6r1a" />
+    <bpmn:sequenceFlow id="Flow_15xona8" sourceRef="Event_0p5ud49" targetRef="Activity_139dn0r" />
+    <bpmn:sequenceFlow id="Flow_0jy9vqy" sourceRef="Activity_139dn0r" targetRef="Event_13x5sng" />
+    <bpmn:sequenceFlow id="Flow_13vdw11" sourceRef="Activity_17qle3n" targetRef="Event_0p5ud49" />
+    <bpmn:sequenceFlow id="Flow_1anob93" sourceRef="Activity_19s6r1a" targetRef="Activity_17qle3n" />
+  </bpmn:process>
+  <bpmn:message id="Message_0rbqtb7" name="confirmCheckoutAttempt">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_0h7g9lv" />
+  <bpmn:message id="Message_015uc26" name="requestPaymentProcess" />
+  <bpmn:message id="Message_14rt1cv" name="paymentOutcomeCustomer">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=customerOrder.orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_3oi0uko" name="requestInventory" />
+  <bpmn:message id="Message_0uit8om" name="sendProductCatalogue">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=orderId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1fgnjub">
+      <bpmndi:BPMNShape id="Participant_1x3pfan_di" bpmnElement="Participant_1x3pfan" isHorizontal="true">
+        <dc:Bounds x="160" y="1500" width="4892" height="1060" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0011ng6_di" bpmnElement="Lane_0011ng6" isHorizontal="true">
+        <dc:Bounds x="190" y="1980" width="4862" height="580" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1acphwk_di" bpmnElement="Lane_1acphwk" isHorizontal="true">
+        <dc:Bounds x="190" y="1500" width="4862" height="480" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0vnu1s1_di" bpmnElement="Activity_10mlcxe">
+        <dc:Bounds x="1732" y="1570" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_01ks6ae_di" bpmnElement="Gateway_01ks6ae" isMarkerVisible="true">
+        <dc:Bounds x="1757" y="1790" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1751" y="1850" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0gq4pvn_di" bpmnElement="Event_0gq4pvn">
+        <dc:Bounds x="4964" y="2252" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4952" y="2295" width="61" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0qwv57j_di" bpmnElement="Gateway_1ugxscd" isMarkerVisible="true">
+        <dc:Bounds x="3627" y="2245" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3549" y="2223" width="71" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1t13duy_di" bpmnElement="Activity_1nwwgp4">
+        <dc:Bounds x="1285" y="1560" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0uu0ohv_di" bpmnElement="Activity_0utyuso">
+        <dc:Bounds x="1425" y="1775" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1msfwss_di" bpmnElement="Activity_1eh4v7m">
+        <dc:Bounds x="1495" y="1570" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1jv0w82_di" bpmnElement="Gateway_1bzgua6">
+        <dc:Bounds x="2660" y="1790" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2650" y="1847" width="70" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1wlvcvz_di" bpmnElement="Event_1wlvcvz">
+        <dc:Bounds x="2667" y="1552" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2596" y="1510" width="57" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_13y2oqu_di" bpmnElement="Event_13y2oqu">
+        <dc:Bounds x="2507" y="1552" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2485" y="1595" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0jq82p1_di" bpmnElement="Activity_1aidbss">
+        <dc:Bounds x="2415" y="1775" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_117fayq_di" bpmnElement="Activity_06ptfbo">
+        <dc:Bounds x="2255" y="1775" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_07rqfeh_di" bpmnElement="Activity_1ycq2ig">
+        <dc:Bounds x="2115" y="1775" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0y97yvf_di" bpmnElement="Event_1inzxli">
+        <dc:Bounds x="3427" y="2252" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3404" y="2295" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_19nwb63_di" bpmnElement="Gateway_19nwb63" isMarkerVisible="true">
+        <dc:Bounds x="3260" y="2245" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1w8gry1_di" bpmnElement="Activity_02mda3y">
+        <dc:Bounds x="3015" y="2230" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1f6ydga_di" bpmnElement="Event_1f6ydga">
+        <dc:Bounds x="2827" y="1797" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2815" y="1843" width="59" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_02wj2yr_di" bpmnElement="Activity_1qon1aj">
+        <dc:Bounds x="4650" y="2230" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1gns7lr_di" bpmnElement="Event_18onoji">
+        <dc:Bounds x="382" y="1797" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="358" y="1840" width="84" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1v79pd8_di" bpmnElement="Activity_13r8l2g">
+        <dc:Bounds x="800" y="1770" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_084zxcb_di" bpmnElement="Activity_0icm7aq">
+        <dc:Bounds x="560" y="1775" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0y49crs_di" bpmnElement="Event_001b88v">
+        <dc:Bounds x="1042" y="1792" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1023" y="1835" width="74" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1u1t45v_di" bpmnElement="Gateway_1u1t45v" isMarkerVisible="true">
+        <dc:Bounds x="1295" y="1785" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_16ij2vu_di" bpmnElement="Gateway_16ij2vu" isMarkerVisible="true">
+        <dc:Bounds x="4405" y="2245" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1686jf7_di" bpmnElement="Activity_0aqak0n">
+        <dc:Bounds x="4210" y="2410" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_177lkn0_di" bpmnElement="Activity_13ba7rw">
+        <dc:Bounds x="4000" y="2410" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0h69ns5_di" bpmnElement="Activity_0941pfx">
+        <dc:Bounds x="3785" y="2410" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0b4ep4g_di" bpmnElement="Activity_0g2c1v0">
+        <dc:Bounds x="1614" y="1775" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_19t1pxx_di" bpmnElement="Activity_153thcw">
+        <dc:Bounds x="1985" y="1775" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_026oxek_di" bpmnElement="Flow_026oxek">
+        <di:waypoint x="1782" y="1790" />
+        <di:waypoint x="1782" y="1650" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1791" y="1721" width="12" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0e8ed0v_di" bpmnElement="Flow_0e8ed0v">
+        <di:waypoint x="1732" y="1610" />
+        <di:waypoint x="1595" y="1610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0nhw66y_di" bpmnElement="Flow_0nhw66y">
+        <di:waypoint x="1714" y="1815" />
+        <di:waypoint x="1757" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0leymwe_di" bpmnElement="Flow_0leymwe">
+        <di:waypoint x="1807" y="1815" />
+        <di:waypoint x="1985" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0g9ua0n_di" bpmnElement="Flow_0g9ua0n">
+        <di:waypoint x="4750" y="2270" />
+        <di:waypoint x="4964" y="2270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0fde6cl_di" bpmnElement="Flow_0fde6cl">
+        <di:waypoint x="3463" y="2270" />
+        <di:waypoint x="3627" y="2270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1sni3hm_di" bpmnElement="Flow_1sni3hm">
+        <di:waypoint x="3677" y="2270" />
+        <di:waypoint x="4405" y="2270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0k5uvs8_di" bpmnElement="Flow_0k5uvs8">
+        <di:waypoint x="3652" y="2295" />
+        <di:waypoint x="3652" y="2450" />
+        <di:waypoint x="3785" y="2450" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3695" y="2413" width="54" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ydqcvp_di" bpmnElement="Flow_0ydqcvp">
+        <di:waypoint x="3677" y="2270" />
+        <di:waypoint x="4405" y="2270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0950iq7_di" bpmnElement="Flow_0950iq7">
+        <di:waypoint x="3677" y="2270" />
+        <di:waypoint x="4405" y="2270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0jjnghf_di" bpmnElement="Flow_0jjnghf">
+        <di:waypoint x="3885" y="2450" />
+        <di:waypoint x="4000" y="2450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0h7o0mr_di" bpmnElement="Flow_0h7o0mr">
+        <di:waypoint x="1495" y="1600" />
+        <di:waypoint x="1385" y="1600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1rf6z4u_di" bpmnElement="Flow_1rf6z4u">
+        <di:waypoint x="1335" y="1640" />
+        <di:waypoint x="1335" y="1713" />
+        <di:waypoint x="1320" y="1713" />
+        <di:waypoint x="1320" y="1785" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_148a6ii_di" bpmnElement="Flow_148a6ii">
+        <di:waypoint x="1345" y="1810" />
+        <di:waypoint x="1385" y="1810" />
+        <di:waypoint x="1385" y="1815" />
+        <di:waypoint x="1425" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1mqlaka_di" bpmnElement="Flow_1mqlaka">
+        <di:waypoint x="1525" y="1815" />
+        <di:waypoint x="1614" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1l3epzi_di" bpmnElement="Flow_1l3epzi">
+        <di:waypoint x="2515" y="1815" />
+        <di:waypoint x="2660" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1fbkfyz_di" bpmnElement="Flow_1fbkfyz">
+        <di:waypoint x="2710" y="1815" />
+        <di:waypoint x="2827" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0guu4ka_di" bpmnElement="Flow_0guu4ka">
+        <di:waypoint x="2685" y="1790" />
+        <di:waypoint x="2685" y="1588" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0tt5q6d_di" bpmnElement="Flow_0tt5q6d">
+        <di:waypoint x="2667" y="1570" />
+        <di:waypoint x="2543" y="1570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13lh4qs_di" bpmnElement="Flow_13lh4qs">
+        <di:waypoint x="2355" y="1815" />
+        <di:waypoint x="2415" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0iunqwy_di" bpmnElement="Flow_0iunqwy">
+        <di:waypoint x="2215" y="1815" />
+        <di:waypoint x="2255" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_132f4jb_di" bpmnElement="Flow_132f4jb">
+        <di:waypoint x="2085" y="1815" />
+        <di:waypoint x="2115" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ywfbzw_di" bpmnElement="Flow_1ywfbzw">
+        <di:waypoint x="3310" y="2270" />
+        <di:waypoint x="3427" y="2270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1shozbi_di" bpmnElement="Flow_1shozbi">
+        <di:waypoint x="3115" y="2270" />
+        <di:waypoint x="3260" y="2270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1kdrzn1_di" bpmnElement="Flow_1kdrzn1">
+        <di:waypoint x="2863" y="1815" />
+        <di:waypoint x="2939" y="1815" />
+        <di:waypoint x="2939" y="2270" />
+        <di:waypoint x="3015" y="2270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0apzbw5_di" bpmnElement="Flow_0apzbw5">
+        <di:waypoint x="4455" y="2270" />
+        <di:waypoint x="4650" y="2270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1juc1a8_di" bpmnElement="Flow_1juc1a8">
+        <di:waypoint x="418" y="1815" />
+        <di:waypoint x="560" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0w98njk_di" bpmnElement="Flow_0w98njk">
+        <di:waypoint x="660" y="1815" />
+        <di:waypoint x="740" y="1815" />
+        <di:waypoint x="740" y="1810" />
+        <di:waypoint x="800" y="1810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1p3e4lw_di" bpmnElement="Flow_1p3e4lw">
+        <di:waypoint x="900" y="1810" />
+        <di:waypoint x="1042" y="1810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11ysy5w_di" bpmnElement="Flow_11ysy5w">
+        <di:waypoint x="1078" y="1810" />
+        <di:waypoint x="1295" y="1810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0xh161r_di" bpmnElement="Flow_0xh161r">
+        <di:waypoint x="4310" y="2450" />
+        <di:waypoint x="4430" y="2450" />
+        <di:waypoint x="4430" y="2295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00vmkcz_di" bpmnElement="Flow_00vmkcz">
+        <di:waypoint x="4100" y="2450" />
+        <di:waypoint x="4210" y="2450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_1eo98vk_di" bpmnElement="Participant_1ozdx22" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="5250" height="810" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ao87zm_di" bpmnElement="orderDetails">
+        <dc:Bounds x="1290" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1y7ka47_di" bpmnElement="Activity_15q7iao">
+        <dc:Bounds x="1440" y="600" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0o34xyj_di" bpmnElement="Activity_0pmmjqh">
+        <dc:Bounds x="1620" y="600" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1v5jsnw_di" bpmnElement="Activity_1apc949">
+        <dc:Bounds x="2570" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_12kpa6c_di" bpmnElement="Gateway_12kpa6c" isMarkerVisible="true">
+        <dc:Bounds x="1465" y="435" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1go60z4_di" bpmnElement="Gateway_1go60z4" isMarkerVisible="true">
+        <dc:Bounds x="2385" y="435" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2366" y="411" width="88" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0tb6syw_di" bpmnElement="Event_0tb6syw">
+        <dc:Bounds x="2522" y="592" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2510" y="635" width="61" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1aeo94k_di" bpmnElement="Activity_14cbruj">
+        <dc:Bounds x="2360" y="570" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1vold6d_di" bpmnElement="Activity_1n8k1t5">
+        <dc:Bounds x="2220" y="420" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0cscz4d_di" bpmnElement="Event_0cscz4d">
+        <dc:Bounds x="2102" y="442" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2085" y="412" width="71" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1y8wd40_di" bpmnElement="Gateway_1y8wd40">
+        <dc:Bounds x="1965" y="435" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1953" y="370" width="74" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0myv74p_di" bpmnElement="Event_0myv74p">
+        <dc:Bounds x="1972" y="622" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2018" y="626" width="71" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_09fzdcc_di" bpmnElement="Activity_0nyp16n">
+        <dc:Bounds x="1810" y="600" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_18ufv31_di" bpmnElement="Event_0yyxtj1">
+        <dc:Bounds x="3322" y="442" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3307" y="392" width="66" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_15pk1iv_di" bpmnElement="Activity_1wysui0">
+        <dc:Bounds x="3150" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0osfqpm_di" bpmnElement="Event_1chc3q4">
+        <dc:Bounds x="3052" y="442" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3029" y="404" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_14cychg_di" bpmnElement="Event_14cychg">
+        <dc:Bounds x="4322" y="442" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0hgbhwg_di" bpmnElement="Event_0hgbhwg">
+        <dc:Bounds x="4682" y="442" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1jlehyl_di" bpmnElement="Event_1jlehyl">
+        <dc:Bounds x="262" y="442" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="255" y="485" width="51" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_01r9ys8_di" bpmnElement="Activity_11zsrev">
+        <dc:Bounds x="400" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ft4eyv_di" bpmnElement="Activity_1hidq05">
+        <dc:Bounds x="580" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0mut2q5_di" bpmnElement="Event_0rt7wpy">
+        <dc:Bounds x="792" y="442" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="771" y="412" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1699mhl_di" bpmnElement="Activity_1aa8esk">
+        <dc:Bounds x="890" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0fua2n2_di" bpmnElement="Activity_0on6nce">
+        <dc:Bounds x="1060" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0py4d5b_di" bpmnElement="Activity_135rg5d">
+        <dc:Bounds x="4490" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0mcpk2h_di" bpmnElement="Flow_0mcpk2h">
+        <di:waypoint x="1160" y="460" />
+        <di:waypoint x="1290" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0r8y6bl_di" bpmnElement="Flow_0r8y6bl">
+        <di:waypoint x="1390" y="460" />
+        <di:waypoint x="1465" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0boz5a0_di" bpmnElement="Flow_0boz5a0">
+        <di:waypoint x="1620" y="640" />
+        <di:waypoint x="1540" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1e30pop_di" bpmnElement="Flow_1e30pop">
+        <di:waypoint x="1490" y="600" />
+        <di:waypoint x="1490" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0gnzar9_di" bpmnElement="Flow_0gnzar9">
+        <di:waypoint x="1810" y="640" />
+        <di:waypoint x="1720" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0jztoxb_di" bpmnElement="Flow_0jztoxb">
+        <di:waypoint x="2435" y="460" />
+        <di:waypoint x="2570" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2495" y="442" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gvkx8h_di" bpmnElement="Flow_1gvkx8h">
+        <di:waypoint x="2670" y="460" />
+        <di:waypoint x="3052" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1pyee67_di" bpmnElement="Flow_1pyee67">
+        <di:waypoint x="1515" y="460" />
+        <di:waypoint x="1965" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1brmqb4_di" bpmnElement="Flow_1brmqb4">
+        <di:waypoint x="2320" y="460" />
+        <di:waypoint x="2385" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_157jo0t_di" bpmnElement="Flow_157jo0t">
+        <di:waypoint x="2410" y="485" />
+        <di:waypoint x="2410" y="570" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2419" y="526" width="12" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05bsggr_di" bpmnElement="Flow_05bsggr">
+        <di:waypoint x="2460" y="610" />
+        <di:waypoint x="2522" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ty3blk_di" bpmnElement="Flow_1ty3blk">
+        <di:waypoint x="2138" y="460" />
+        <di:waypoint x="2220" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08zk1gj_di" bpmnElement="Flow_08zk1gj">
+        <di:waypoint x="2015" y="460" />
+        <di:waypoint x="2102" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0o5786e_di" bpmnElement="Flow_0o5786e">
+        <di:waypoint x="1990" y="485" />
+        <di:waypoint x="1990" y="622" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1uccu3e_di" bpmnElement="Flow_1uccu3e">
+        <di:waypoint x="1972" y="640" />
+        <di:waypoint x="1910" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0btjz64_di" bpmnElement="Flow_0btjz64">
+        <di:waypoint x="3250" y="460" />
+        <di:waypoint x="3322" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1mvnc8s_di" bpmnElement="Flow_1mvnc8s">
+        <di:waypoint x="3358" y="460" />
+        <di:waypoint x="4322" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1haqhss_di" bpmnElement="Flow_1haqhss">
+        <di:waypoint x="3088" y="460" />
+        <di:waypoint x="3150" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0353p5b_di" bpmnElement="Flow_0353p5b">
+        <di:waypoint x="4358" y="460" />
+        <di:waypoint x="4490" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0o0vo5z_di" bpmnElement="Flow_0o0vo5z">
+        <di:waypoint x="4590" y="460" />
+        <di:waypoint x="4682" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ph8k9j_di" bpmnElement="Flow_0ph8k9j">
+        <di:waypoint x="298" y="460" />
+        <di:waypoint x="400" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0q54i0a_di" bpmnElement="Flow_0q54i0a">
+        <di:waypoint x="500" y="460" />
+        <di:waypoint x="580" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uyf632_di" bpmnElement="Flow_0uyf632">
+        <di:waypoint x="680" y="460" />
+        <di:waypoint x="792" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1k3v4ha_di" bpmnElement="Flow_1k3v4ha">
+        <di:waypoint x="828" y="460" />
+        <di:waypoint x="890" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1lnkknx_di" bpmnElement="Flow_1lnkknx">
+        <di:waypoint x="990" y="460" />
+        <di:waypoint x="1060" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_12igp5x_di" bpmnElement="Participant_0rbq33i" isHorizontal="true">
+        <dc:Bounds x="3310" y="2750" width="1190" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_1u53e45_di" bpmnElement="Participant_0ovxbey" isHorizontal="true">
+        <dc:Bounds x="2990" y="1010" width="1270" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0bm9ewb_di" bpmnElement="Event_0h5g0rw">
+        <dc:Bounds x="3062" y="1113" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0i8fc5r_di" bpmnElement="Activity_0d3aq3j">
+        <dc:Bounds x="3150" y="1091" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1xrnywz_di" bpmnElement="Activity_139dn0r">
+        <dc:Bounds x="3850" y="1091" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0wzn4g8_di" bpmnElement="Event_0p5ud49">
+        <dc:Bounds x="3722" y="1113" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3699" y="1156" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0s0hj7j_di" bpmnElement="Activity_17qle3n">
+        <dc:Bounds x="3570" y="1091" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0d5eeon_di" bpmnElement="Activity_19s6r1a">
+        <dc:Bounds x="3420" y="1091" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_16vrxcl_di" bpmnElement="Event_13x5sng">
+        <dc:Bounds x="4142" y="1113" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4126" y="1063" width="68" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1tofj17_di" bpmnElement="Flow_1tofj17">
+        <di:waypoint x="3098" y="1131" />
+        <di:waypoint x="3150" y="1131" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1pl521e_di" bpmnElement="Flow_1pl521e">
+        <di:waypoint x="3250" y="1131" />
+        <di:waypoint x="3420" y="1131" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15xona8_di" bpmnElement="Flow_15xona8">
+        <di:waypoint x="3758" y="1131" />
+        <di:waypoint x="3850" y="1131" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0jy9vqy_di" bpmnElement="Flow_0jy9vqy">
+        <di:waypoint x="3950" y="1131" />
+        <di:waypoint x="4142" y="1131" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13vdw11_di" bpmnElement="Flow_13vdw11">
+        <di:waypoint x="3670" y="1131" />
+        <di:waypoint x="3722" y="1131" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1anob93_di" bpmnElement="Flow_1anob93">
+        <di:waypoint x="3520" y="1131" />
+        <di:waypoint x="3570" y="1131" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1plgwyj_di" bpmnElement="Flow_1plgwyj">
+        <di:waypoint x="1782" y="1570" />
+        <di:waypoint x="1782" y="824" />
+        <di:waypoint x="1990" y="824" />
+        <di:waypoint x="1990" y="658" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16yyyq1_di" bpmnElement="Flow_16yyyq1">
+        <di:waypoint x="1490" y="680" />
+        <di:waypoint x="1490" y="1000" />
+        <di:waypoint x="1565" y="1000" />
+        <di:waypoint x="1565" y="1570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1vl5gwe_di" bpmnElement="Flow_1vl5gwe">
+        <di:waypoint x="2410" y="650" />
+        <di:waypoint x="2410" y="960" />
+        <di:waypoint x="2685" y="960" />
+        <di:waypoint x="2685" y="1552" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10jwc78_di" bpmnElement="Flow_10jwc78">
+        <di:waypoint x="2465" y="1775" />
+        <di:waypoint x="2465" y="1002" />
+        <di:waypoint x="2120" y="1002" />
+        <di:waypoint x="2120" y="478" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1cfeqcb_di" bpmnElement="Flow_1cfeqcb">
+        <di:waypoint x="4160" y="1149" />
+        <di:waypoint x="4160" y="1770" />
+        <di:waypoint x="3445" y="1770" />
+        <di:waypoint x="3445" y="2252" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07hrw12_di" bpmnElement="Flow_07hrw12">
+        <di:waypoint x="3080" y="2230" />
+        <di:waypoint x="3080" y="1149" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ba2vaj_di" bpmnElement="Flow_0ba2vaj">
+        <di:waypoint x="2620" y="500" />
+        <di:waypoint x="2620" y="680" />
+        <di:waypoint x="2845" y="680" />
+        <di:waypoint x="2845" y="1797" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05gb9hz_di" bpmnElement="Flow_05gb9hz">
+        <di:waypoint x="4700" y="2230" />
+        <di:waypoint x="4700" y="1574" />
+        <di:waypoint x="4340" y="1574" />
+        <di:waypoint x="4340" y="478" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0s4coml_di" bpmnElement="Flow_0s4coml">
+        <di:waypoint x="630" y="500" />
+        <di:waypoint x="630" y="1149" />
+        <di:waypoint x="400" y="1149" />
+        <di:waypoint x="400" y="1797" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ar8370_di" bpmnElement="Flow_1ar8370">
+        <di:waypoint x="810" y="1770" />
+        <di:waypoint x="810" y="478" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17j5zej_di" bpmnElement="Flow_17j5zej">
+        <di:waypoint x="1340" y="500" />
+        <di:waypoint x="1340" y="1146" />
+        <di:waypoint x="1060" y="1146" />
+        <di:waypoint x="1060" y="1792" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1x6tw3p_di" bpmnElement="Flow_1x6tw3p">
+        <di:waypoint x="4260" y="2490" />
+        <di:waypoint x="4260" y="2750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1xqje32_di" bpmnElement="Flow_1xqje32">
+        <di:waypoint x="3340" y="478" />
+        <di:waypoint x="3340" y="730" />
+        <di:waypoint x="3740" y="730" />
+        <di:waypoint x="3740" y="1113" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13s4sv1_di" bpmnElement="Flow_13s4sv1">
+        <di:waypoint x="3600" y="1091" />
+        <di:waypoint x="3600" y="805" />
+        <di:waypoint x="3070" y="805" />
+        <di:waypoint x="3070" y="478" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_0tcl7h0">
+    <bpmndi:BPMNPlane id="BPMNPlane_0mocp70" bpmnElement="Activity_0g2c1v0">
+      <bpmndi:BPMNShape id="Event_1196rth_di" bpmnElement="Event_1196rth">
+        <dc:Bounds x="142" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="115" y="265" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_06rm97f_di" bpmnElement="Event_06rm97f">
+        <dc:Bounds x="1092" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1067" y="265" width="87" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_123sqkv_di" bpmnElement="Activity_0gdbqgt">
+        <dc:Bounds x="242" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1kw2xsf_di" bpmnElement="Activity_1udgpxw">
+        <dc:Bounds x="672" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0agen9w_di" bpmnElement="Activity_01v6nn4">
+        <dc:Bounds x="872" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1hpun4c_di" bpmnElement="Activity_1e5o4a7">
+        <dc:Bounds x="462" y="200" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0bxfe95_di" bpmnElement="Flow_0bxfe95">
+        <di:waypoint x="178" y="240" />
+        <di:waypoint x="242" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1kg08ea_di" bpmnElement="Flow_1kg08ea">
+        <di:waypoint x="972" y="240" />
+        <di:waypoint x="1092" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0iflr8j_di" bpmnElement="Flow_0iflr8j">
+        <di:waypoint x="342" y="240" />
+        <di:waypoint x="462" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_03bl7rt_di" bpmnElement="Flow_03bl7rt">
+        <di:waypoint x="562" y="240" />
+        <di:waypoint x="672" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_01bva2c_di" bpmnElement="Flow_01bva2c">
+        <di:waypoint x="772" y="240" />
+        <di:waypoint x="872" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1sddu45">
+    <bpmndi:BPMNPlane id="BPMNPlane_03pyuki" bpmnElement="Activity_153thcw">
+      <bpmndi:BPMNShape id="Event_1bz464e_di" bpmnElement="Event_1bz464e">
+        <dc:Bounds x="312" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="288" y="265" width="84" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0a48v3g_di" bpmnElement="Activity_02thd9q">
+        <dc:Bounds x="400" y="200" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1xt8yft_di" bpmnElement="Activity_0x4nxif">
+        <dc:Bounds x="560" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1v92c4u_di" bpmnElement="Activity_0lu4udm">
+        <dc:Bounds x="720" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0dbb150_di" bpmnElement="Activity_088s4sd">
+        <dc:Bounds x="880" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1rm1aev_di" bpmnElement="Event_1rm1aev">
+        <dc:Bounds x="1042" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1031" y="265" width="58" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_17fw6pv_di" bpmnElement="Flow_17fw6pv">
+        <di:waypoint x="348" y="240" />
+        <di:waypoint x="400" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12kh6zi_di" bpmnElement="Flow_12kh6zi">
+        <di:waypoint x="500" y="240" />
+        <di:waypoint x="560" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0jp2llk_di" bpmnElement="Flow_0jp2llk">
+        <di:waypoint x="660" y="240" />
+        <di:waypoint x="720" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18537qc_di" bpmnElement="Flow_18537qc">
+        <di:waypoint x="820" y="240" />
+        <di:waypoint x="880" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_019au3y_di" bpmnElement="Flow_019au3y">
+        <di:waypoint x="980" y="240" />
+        <di:waypoint x="1042" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_0hmd4td">
+    <bpmndi:BPMNPlane id="BPMNPlane_0wiebe5" bpmnElement="Activity_0941pfx">
+      <bpmndi:BPMNShape id="Event_09l1kay_di" bpmnElement="Event_09l1kay">
+        <dc:Bounds x="132" y="252" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_16bb969_di" bpmnElement="Activity_13m83n1">
+        <dc:Bounds x="300" y="230" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ek6iyb_di" bpmnElement="Activity_1g4whu8">
+        <dc:Bounds x="540" y="230" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0awucqq_di" bpmnElement="Event_0awucqq">
+        <dc:Bounds x="1022" y="252" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1n6h451_di" bpmnElement="Activity_1gxddjh">
+        <dc:Bounds x="780" y="230" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_12kr7sz_di" bpmnElement="Flow_12kr7sz">
+        <di:waypoint x="168" y="270" />
+        <di:waypoint x="300" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12er75c_di" bpmnElement="Flow_12er75c">
+        <di:waypoint x="400" y="270" />
+        <di:waypoint x="540" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1jf3nq6_di" bpmnElement="Flow_1jf3nq6">
+        <di:waypoint x="640" y="270" />
+        <di:waypoint x="780" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ssyk0e_di" bpmnElement="Flow_0ssyk0e">
+        <di:waypoint x="880" y="270" />
+        <di:waypoint x="1022" y="270" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
