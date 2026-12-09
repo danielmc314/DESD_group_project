@@ -58,6 +58,8 @@ The models are linked in this order:
 
 i* SD and SR models → strategic BPMN → operational BPMN → Camunda processes
 
+The links between them are shown in `docs/traceability.md`.
+
 | Model | What it shows | Location |
 |---|---|---|
 | i* Strategic Dependency (SD) | Who relies on who, and for what | `docs/models/SDmodel/` |
@@ -73,7 +75,8 @@ Process variables and business rules are in `docs/process-variables-business-log
 
 ## 6. Legal, Ethical, Social and Professional Considerations
 
-These were looked at when updating the SD and SR models. The full explanation, with sources, is in `SD-model.md` and `SR-model.md`.
+These were looked at when updating the SD and SR models, and they are linked to the BPMN and Camunda processes.
+The full explanation, with sources, is in `docs/legal-ethical-social-professional.md`.
 
 | Consideration | Where it appears |
 |---|---|
@@ -111,8 +114,10 @@ DESD/
 │   │   ├── SRmodel/
 │   │   └── oldModels/
 │   ├── scripts/
+│   ├── legal-ethical-social-professional.md
 │   ├── meeting-notes.md
-│   └── process-variables-business-logic.md
+│   ├── process-variables-business-logic.md
+│   └── traceability.md
 ├── src/
 ├── tests/
 ├── Plan.md
@@ -174,6 +179,8 @@ Further project documentation can be found in the following files:
 - `SPRINT3.md` – Sprint 3 task tracker.
 - `docs/models/` – i* models, strategic BPMN, operational BPMN and Camunda Forms.
 - `docs/process-variables-business-logic.md` – Process variables, gateways and business rules.
+- `docs/traceability.md` – How the i* models, BPMN models and Camunda processes link together.
+- `docs/legal-ethical-social-professional.md` – Legal, ethical, social and professional considerations.
 - `docs/contributions/` – Group contribution records and the contributions matrix.
 - `docs/meeting-notes.md` – Meeting notes and project decisions.
 - `tests/test-cases.md` – Project test cases.
