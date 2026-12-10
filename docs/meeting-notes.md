@@ -1,22 +1,19 @@
 # Group Meeting Notes Template
 
-## Meeting: [Meeting title]
+## Meeting: SPRINT 3 meeting 
 
-**Date and time:**
+**Date and time:** 30/11/2026 17:00-19:00
 
-**Attendees:**
+**Attendees:** Daniel Mcnamara, John Robinson, Wayne Tong
 
-**Main topics:**
+**Main topics:** Sprint 3 progress and separation of tasks
 
-### Decisions made
-- 
-
-### Actions agreed
--
-
-### Blockers or questions
-- 
+### Tasks to be completed before next meeting
+- review recently submitted SR and SI diagrams / Daniel Mcnamara
+- continue the development of end to end process for major functionality
+- continue work on read me documentation / John Robinson
+- implement workers into process / Wayne Tong
 
 ### Next meeting ?
-- **Date:**
-- **Topics to discuss:**
+- **Date:** 7/12/2026
+- **Topics to discuss:** potential improvements to SI or SR diagrams, updating project documentation, completing full end to end process

@@ -1,0 +1,126 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "ffa5534"
+  },
+  "schemaVersion": 19,
+  "id": "create-order-1anwlkl",
+  "components": [
+    {
+      "label": "create order",
+      "components": [
+        {
+          "label": "Dynamic list",
+          "components": [
+            {
+              "label": "",
+              "type": "textfield",
+              "layout": {
+                "row": "Row_1fsp9gi",
+                "columns": null
+              },
+              "id": "Field_1usz02h",
+              "key": "productId",
+              "readonly": true
+            },
+            {
+              "label": "",
+              "type": "textfield",
+              "layout": {
+                "row": "Row_1fsp9gi",
+                "columns": null
+              },
+              "id": "Field_0vemos6",
+              "key": "productName",
+              "readonly": true
+            },
+            {
+              "label": "",
+              "type": "textfield",
+              "layout": {
+                "row": "Row_1fsp9gi",
+                "columns": null
+              },
+              "id": "Field_0xm812x",
+              "key": "VendorName",
+              "readonly": true
+            },
+            {
+              "label": "",
+              "type": "number",
+              "layout": {
+                "row": "Row_1fsp9gi",
+                "columns": null
+              },
+              "id": "Field_1hp27wc",
+              "key": "price",
+              "readonly": true
+            },
+            {
+              "label": "",
+              "type": "number",
+              "layout": {
+                "row": "Row_1fsp9gi",
+                "columns": null
+              },
+              "id": "Field_0mz2bjr",
+              "key": "availableStock",
+              "readonly": true
+            },
+            {
+              "label": "requested quantity",
+              "type": "number",
+              "layout": {
+                "row": "Row_1fsp9gi",
+                "columns": null
+              },
+              "id": "Field_0tv3c54",
+              "key": "requestedQuantity"
+            }
+          ],
+          "showOutline": true,
+          "isRepeating": true,
+          "allowAddRemove": false,
+          "defaultRepetitions": 1,
+          "type": "dynamiclist",
+          "layout": {
+            "row": "Row_1sjkye7",
+            "columns": null
+          },
+          "id": "Field_1rgsvtd",
+          "path": "productCatalogue",
+          "disableCollapse": true,
+          "properties": { }
+        },
+        {
+          "subtype": "date",
+          "dateLabel": "Date",
+          "type": "datetime",
+          "layout": {
+            "row": "Row_1413wtk",
+            "columns": null
+          },
+          "id": "Field_1h8f8fv",
+          "key": "requestedFulfilmentDate",
+          "validate": {
+            "required": true
+          },
+          "disallowPassedDates": true,
+          "properties": { },
+          "disabled": false
+        }
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_0y1t6bg",
+        "columns": null
+      },
+      "id": "Field_0ena5u7",
+      "properties": { }
+    }
+  ],
+  "type": "default"
+}

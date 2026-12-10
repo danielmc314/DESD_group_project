@@ -1,4 +1,7 @@
 
+
+
+
 import asyncio
 from camunda_orchestration_sdk import (
     CamundaAsyncClient,
@@ -12,25 +15,7 @@ async def main():
 
         process_data = ProcessCreationById.from_dict({
             "processDefinitionId": "Process_18mlly9",
-            "variables": {
-                "customerOrder": {
-                    "orderId": "ORD008",
-                    "customerId": "C001",
-                    "orderDate": "2026-11-18",
-                    "requestedFulfilmentDate": "2026-11-20",
-                    "fulfilmentMethod": "Collection",
-                    "orderItems": [
-                        {
-                            "productId": "P001",
-                            "requestedQuantity": 20
-                        },
-                        {
-                            "productId": "P005",
-                            "requestedQuantity": 2
-                        }
-                    ]
-                }
-            }
+            "variables": {}
         })
 
         result = await client.create_process_instance(

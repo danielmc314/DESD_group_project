@@ -1,0 +1,59 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "dba495b"
+  },
+  "schemaVersion": 19,
+  "id": "Form_0bypdsl",
+  "components": [
+    {
+      "text": "## Complete Payment\n\nplease complete payment using secure stripe checkout page.\n\n",
+      "type": "text",
+      "layout": {
+        "row": "Row_1u3ee06",
+        "columns": null
+      },
+      "id": "Field_14p8j44",
+      "conditional": {
+        "hide": "=paymentAttempts  > 0"
+      }
+    },
+    {
+      "text": "## Previouse Payment Unscuccessful\n\npreviouse payment attempt was unsuccessful please try again using the new stripe Checkout link\n\nyou have {{3- paymentAttempts}} attempts remaining.",
+      "type": "text",
+      "layout": {
+        "row": "Row_0ivvzxr",
+        "columns": null
+      },
+      "id": "Field_06azmwv",
+      "conditional": {
+        "hide": "=paymentAttempts = 0"
+      }
+    },
+    {
+      "text": "### Secure Payment Link\n\n[Open Stripe Checkout]({{checkoutUrl}})\n\nOrder total: £{{orderTotal}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_0ivvzxr",
+        "columns": null
+      },
+      "id": "Field_00ch74q"
+    },
+    {
+      "label": "completed stripe payment",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_0ivvzxr",
+        "columns": null
+      },
+      "id": "Field_01muedu",
+      "key": "paymentAttempted",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default"
+}
