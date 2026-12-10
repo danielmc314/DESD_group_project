@@ -1,0 +1,42 @@
+{
+  "components": [
+    {
+      "text": "# Dispute cause: {{disputeReason}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_1ibbym4",
+        "columns": null
+      },
+      "id": "Field_1iyt8k4",
+      "properties": {}
+    },
+    {
+      "text": "## Enter your response for the support team:",
+      "type": "text",
+      "layout": {
+        "row": "Row_1s10ul8",
+        "columns": null
+      },
+      "id": "Field_0xkltma"
+    },
+    {
+      "label": "",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_15uwaah",
+        "columns": null
+      },
+      "id": "Field_0ddnpk9",
+      "key": "textfield_0yumz"
+    }
+  ],
+  "type": "default",
+  "id": "handleDispute",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "schemaVersion": 19
+}

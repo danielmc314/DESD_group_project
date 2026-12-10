@@ -1,0 +1,20 @@
+[
+  {
+    "orderId": "ORD-01a25ec5-30c4-7fd9-8895-725bed9e5a4c",
+    "orderDate": "2026-12-10",
+    "requestedFulfilmentDate": "2026-12-18",
+    "customerName": "j",
+    "customerEmail": "j@l",
+    "fulfilmentMethod": "COLLECTION",
+    "orderItems": [
+      {
+        "productId": "P001",
+        "requestedQuantity": 1
+      }
+    ],
+    "orderTotal": 2.5,
+    "paymentReference": "pi_test_MOCK_b58fc7563d2f4f7d",
+    "status": "PAID",
+    "recordedAt": "2026-12-10T07:06:36+00:00"
+  }
+]

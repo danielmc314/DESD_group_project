@@ -1,0 +1,247 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Create your order\nOrder {{orderId}}. Products from every vendor are listed below. Leave the quantity at 0 for anything you don't want.",
+      "id": "Field_tbw8skg",
+      "layout": {
+        "row": "Row_k5dgczy",
+        "columns": null
+      }
+    },
+    {
+      "type": "dynamiclist",
+      "label": "Products (set a quantity for each one you want)",
+      "path": "productCatalogue",
+      "isRepeating": true,
+      "allowAddRemove": false,
+      "showOutline": true,
+      "disableCollapse": true,
+      "defaultRepetitions": 1,
+      "components": [
+        {
+          "type": "textfield",
+          "key": "productId",
+          "label": "Product ID",
+          "readonly": true,
+          "id": "Field_28d69ep",
+          "layout": {
+            "row": "Row_9t44pj0",
+            "columns": 2
+          }
+        },
+        {
+          "type": "textfield",
+          "key": "productName",
+          "label": "Product",
+          "readonly": true,
+          "id": "Field_3gvy4ay",
+          "layout": {
+            "row": "Row_9t44pj0",
+            "columns": 4
+          }
+        },
+        {
+          "type": "textfield",
+          "key": "vendorName",
+          "label": "Vendor",
+          "readonly": true,
+          "id": "Field_yu1r0uz",
+          "layout": {
+            "row": "Row_9t44pj0",
+            "columns": 4
+          }
+        },
+        {
+          "type": "number",
+          "key": "price",
+          "label": "Price",
+          "readonly": true,
+          "decimalDigits": 2,
+          "appearance": {
+            "prefixAdorner": "£"
+          },
+          "id": "Field_cwyomh4",
+          "layout": {
+            "row": "Row_9t44pj0",
+            "columns": 3
+          }
+        },
+        {
+          "type": "number",
+          "key": "availableStock",
+          "label": "In stock",
+          "readonly": true,
+          "id": "Field_rwgqj2b",
+          "layout": {
+            "row": "Row_9t44pj0",
+            "columns": 3
+          }
+        },
+        {
+          "type": "textfield",
+          "key": "bestBeforeDate",
+          "label": "Best before",
+          "readonly": true,
+          "id": "Field_z4103ml",
+          "layout": {
+            "row": "Row_tsgx8ik",
+            "columns": 4
+          }
+        },
+        {
+          "type": "number",
+          "key": "requestedQuantity",
+          "label": "Quantity",
+          "decimalDigits": 0,
+          "validate": {
+            "required": true,
+            "min": 0
+          },
+          "id": "Field_bij5rg5",
+          "layout": {
+            "row": "Row_tsgx8ik",
+            "columns": 4
+          }
+        }
+      ],
+      "id": "Field_hud4d6f",
+      "layout": {
+        "row": "Row_nv9i2bp",
+        "columns": null
+      }
+    },
+    {
+      "type": "datetime",
+      "key": "requestedFulfilmentDate",
+      "subtype": "date",
+      "dateLabel": "Delivery or collection date",
+      "disallowPassedDates": true,
+      "description": "At least 2 days from today (48-hour lead time)",
+      "validate": {
+        "required": true
+      },
+      "id": "Field_ew56syt",
+      "layout": {
+        "row": "Row_vqemhh8",
+        "columns": null
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "customerName",
+      "label": "Your name",
+      "validate": {
+        "required": true
+      },
+      "id": "Field_uzer2by",
+      "layout": {
+        "row": "Row_joi5hj7",
+        "columns": 8
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "customerEmail",
+      "label": "Email address",
+      "validate": {
+        "required": true,
+        "validationType": "email"
+      },
+      "id": "Field_z91e4j7",
+      "layout": {
+        "row": "Row_joi5hj7",
+        "columns": 8
+      }
+    },
+    {
+      "type": "radio",
+      "key": "fulfilmentMethod",
+      "label": "Delivery or collection?",
+      "values": [
+        {
+          "label": "Delivery",
+          "value": "DELIVERY"
+        },
+        {
+          "label": "Collection",
+          "value": "COLLECTION"
+        }
+      ],
+      "validate": {
+        "required": true
+      },
+      "id": "Field_tghjlr2",
+      "layout": {
+        "row": "Row_3eabs65",
+        "columns": null
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "addressLine1",
+      "label": "Address line 1",
+      "validate": {
+        "required": true
+      },
+      "conditional": {
+        "hide": "=fulfilmentMethod != \"DELIVERY\""
+      },
+      "id": "Field_1gbeiee",
+      "layout": {
+        "row": "Row_3maot5n",
+        "columns": 8
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "addressLine2",
+      "label": "Address line 2 (optional)",
+      "conditional": {
+        "hide": "=fulfilmentMethod != \"DELIVERY\""
+      },
+      "id": "Field_cjrfu6x",
+      "layout": {
+        "row": "Row_3maot5n",
+        "columns": 8
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "city",
+      "label": "City",
+      "validate": {
+        "required": true
+      },
+      "conditional": {
+        "hide": "=fulfilmentMethod != \"DELIVERY\""
+      },
+      "id": "Field_t5rrr25",
+      "layout": {
+        "row": "Row_xbzsz9u",
+        "columns": 8
+      }
+    },
+    {
+      "type": "textfield",
+      "key": "postcode",
+      "label": "Postcode",
+      "validate": {
+        "required": true
+      },
+      "conditional": {
+        "hide": "=fulfilmentMethod != \"DELIVERY\""
+      },
+      "id": "Field_8lq4dve",
+      "layout": {
+        "row": "Row_xbzsz9u",
+        "columns": 8
+      }
+    }
+  ],
+  "type": "default",
+  "id": "create-order-1anwlkl",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19
+}

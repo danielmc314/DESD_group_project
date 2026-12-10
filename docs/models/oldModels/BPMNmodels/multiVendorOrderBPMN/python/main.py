@@ -2,7 +2,7 @@
 import asyncio
 
 from camunda_orchestration_sdk import CamundaAsyncClient
-from workers import register_workers
+from docs.models.oldModels.BPMNmodels.multiVendorOrderBPMN.python.workers import register_workers
 
 
 async def main():

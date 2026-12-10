@@ -17,7 +17,7 @@ from camunda_orchestration_sdk import (
     ProcessInstanceCreationInstructionByIdVariables,
 )
 
-from workers import register_workers
+from docs.models.oldModels.BPMNmodels.multiVendorOrderBPMN.python.workers import register_workers
 
 BPMN_FILE = Path(__file__).parent.parent / "bpmn" / "order-process.bpmn"
 

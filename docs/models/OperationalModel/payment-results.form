@@ -1,0 +1,33 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Payment successful\nYour order {{customerOrder.orderId}} is confirmed. Each vendor has been sent their part of the order and will prepare it for your chosen date.",
+      "conditional": {
+        "hide": "=paymentOutcome != \"SUCCESS\""
+      },
+      "id": "Field_61eyg9e",
+      "layout": {
+        "row": "Row_lctni32",
+        "columns": null
+      }
+    },
+    {
+      "type": "text",
+      "text": "# Payment not completed\nThe payment for order {{customerOrder.orderId}} did not go through (result: {{paymentOutcome}}), so the order has not been sent to the vendors.",
+      "conditional": {
+        "hide": "=paymentOutcome = \"SUCCESS\""
+      },
+      "id": "Field_aeob4l8",
+      "layout": {
+        "row": "Row_svr6ng9",
+        "columns": null
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_1ppqgzl",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19
+}

@@ -1,0 +1,62 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Dispute on order {{disputedOrder.vendorOrderId}}\nVendor: {{disputedOrder.vendorName}}, amount £{{disputedOrder.netSale}}\n\nCustomer's complaint: {{disputedOrder.disputeReason}}",
+      "conditional": {
+        "hide": "=disputedOrder = null"
+      },
+      "id": "Field_famlmed",
+      "layout": {
+        "row": "Row_c4l6gnv",
+        "columns": null
+      }
+    },
+    {
+      "type": "text",
+      "text": "# Disputed orders\n{{#loop disputeChecks[item.disputeFlagged = true]}}\n- {{vendorOrderId}} ({{vendorName}}, £{{netSale}}): {{disputeReason}}\n{{/loop}}",
+      "conditional": {
+        "hide": "=disputedOrder != null"
+      },
+      "id": "Field_9yupq29",
+      "layout": {
+        "row": "Row_l4ocxbg",
+        "columns": null
+      }
+    },
+    {
+      "type": "text",
+      "text": "**Vendor's response:** {{disputeNotes}}",
+      "id": "Field_kiac10s",
+      "layout": {
+        "row": "Row_3bjd76h",
+        "columns": null
+      }
+    },
+    {
+      "type": "checkbox",
+      "key": "accepted",
+      "label": "Side with the vendor (ticked = vendor paid next week, unticked = customer refunded)",
+      "id": "Field_qxpxdwi",
+      "layout": {
+        "row": "Row_pu18poq",
+        "columns": null
+      }
+    },
+    {
+      "type": "textarea",
+      "key": "decisionNotes",
+      "label": "Reason for the decision (kept for the audit trail)",
+      "id": "Field_kdtq00j",
+      "layout": {
+        "row": "Row_qhvf61j",
+        "columns": null
+      }
+    }
+  ],
+  "type": "default",
+  "id": "reviewDispute",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19
+}
