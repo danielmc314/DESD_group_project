@@ -1,0 +1,31 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# Pay for order {{customerOrder.orderId}}\nTotal to pay: **£{{orderTotal}}**\n\n[Open the Stripe checkout page]({{checkoutUrl}})\n\nThis is Stripe test mode, so no real money is taken. Pay with card number 4242 4242 4242 4242, any future expiry date and any 3-digit CVC. Then come back here and complete this task.",
+      "id": "Field_jqhup2t",
+      "layout": {
+        "row": "Row_l3awaiw",
+        "columns": null
+      }
+    },
+    {
+      "type": "checkbox",
+      "key": "checkoutCompleted",
+      "label": "I have finished paying on the Stripe checkout page",
+      "validate": {
+        "required": true
+      },
+      "id": "Field_bdgcsqg",
+      "layout": {
+        "row": "Row_59t9yzf",
+        "columns": null
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_0bypdsl",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19
+}

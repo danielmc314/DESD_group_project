@@ -1,7 +1,7 @@
 {
   "components": [
     {
-      "text": "# Order recieved",
+      "text": "# Order received",
       "type": "text",
       "layout": {
         "row": "Row_01gn3z5",
@@ -10,28 +10,28 @@
       "id": "Field_0bengh5"
     },
     {
-      "label": "Accept or reject order",
-      "values": [
-        {
-          "label": "Accept",
-          "value": "orderAccepted"
-        },
-        {
-          "label": "Reject",
-          "value": "orderRejected"
-        }
-      ],
-      "type": "select",
+      "label": "Accept order",
+      "type": "checkbox",
       "layout": {
-        "row": "Row_01jk2ec",
+        "row": "Row_0n4pjm9",
         "columns": null
       },
-      "id": "Field_0mjf1pc",
-      "key": "select_ah21c"
+      "id": "Field_1jedo3u",
+      "key": "accepted"
+    },
+    {
+      "label": "Reject order",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_19prozp",
+        "columns": null
+      },
+      "id": "Field_0l9s0e4",
+      "key": "rejected"
     }
   ],
   "type": "default",
-  "id": "Form_0o7iw06",
+  "id": "acceptOrder",
   "executionPlatform": "Camunda Cloud",
   "executionPlatformVersion": "8.10.0",
   "exporter": {

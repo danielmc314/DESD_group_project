@@ -1,0 +1,28 @@
+{
+  "components": [
+    {
+      "type": "text",
+      "text": "# New order {{vendorOrderId}}\nCustomer: {{customerOrder.customerName}}\n\n{{fulfilmentMethod}} on {{customerOrder.requestedFulfilmentDate}}\n{{#loop customerOrder.orderItems}}\n- {{productName}} x {{requestedQuantity}}\n{{/loop}}",
+      "id": "Field_m3sd1mt",
+      "layout": {
+        "row": "Row_tagn3ic",
+        "columns": null
+      }
+    },
+    {
+      "type": "checkbox",
+      "key": "accepted",
+      "label": "Accept this order (leave unticked to reject it)",
+      "id": "Field_vhv50qv",
+      "layout": {
+        "row": "Row_j2m1p7j",
+        "columns": null
+      }
+    }
+  ],
+  "type": "default",
+  "id": "acceptOrReject",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19
+}

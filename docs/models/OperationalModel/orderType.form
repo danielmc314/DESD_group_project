@@ -1,0 +1,67 @@
+{
+  "components": [
+    {
+      "text": "### Order type for {{vendorOrderId}}\n\nThe customer chose this on the marketplace when they placed the order, so there is nothing to select here.",
+      "type": "text",
+      "layout": {
+        "row": "Row_orderTypeTitle",
+        "columns": null
+      },
+      "id": "Text_orderTypeTitle"
+    },
+    {
+      "text": "#### Delivery\n\nDeliver this order to **{{customerOrder.customerName}}** on **{{customerOrder.requestedFulfilmentDate}}**.\n\nAddress: {{string join([customerOrder.deliveryAddress.addressLine1, customerOrder.deliveryAddress.addressLine2, customerOrder.deliveryAddress.city, customerOrder.deliveryAddress.postcode][item != null and item != \"\"], \", \")}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_orderTypeDelivery",
+        "columns": null
+      },
+      "id": "Text_orderTypeDelivery",
+      "conditional": {
+        "hide": "=upper case(fulfilmentMethod) != \"DELIVERY\""
+      }
+    },
+    {
+      "text": "#### Collection\n\n**{{customerOrder.customerName}}** will collect this order from you on **{{customerOrder.requestedFulfilmentDate}}**.",
+      "type": "text",
+      "layout": {
+        "row": "Row_orderTypeCollection",
+        "columns": null
+      },
+      "id": "Text_orderTypeCollection",
+      "conditional": {
+        "hide": "=upper case(fulfilmentMethod) != \"COLLECTION\""
+      }
+    },
+    {
+      "text": "#### Order type not given\n\nThe marketplace did not send a delivery or collection choice for this order.",
+      "type": "text",
+      "layout": {
+        "row": "Row_orderTypeMissing",
+        "columns": null
+      },
+      "id": "Text_orderTypeMissing",
+      "conditional": {
+        "hide": "=upper case(fulfilmentMethod) = \"DELIVERY\" or upper case(fulfilmentMethod) = \"COLLECTION\""
+      }
+    },
+    {
+      "text": "Complete this task to move on to the matching \"Update order status\" step.",
+      "type": "text",
+      "layout": {
+        "row": "Row_orderTypeNext",
+        "columns": null
+      },
+      "id": "Text_orderTypeNext"
+    }
+  ],
+  "type": "default",
+  "id": "orderType",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "schemaVersion": 19
+}

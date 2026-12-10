@@ -1,0 +1,62 @@
+[
+  {
+    "vendorId": 10,
+    "vendorName": "Green Valley Farm",
+    "products": [
+      {
+        "productId": "P001",
+        "productName": "Organic Carrots (1kg)",
+        "price": 2.5,
+        "availableStock": 39,
+        "bestBeforeDate": "2026-12-31"
+      },
+      {
+        "productId": "P002",
+        "productName": "Free-range Eggs (6)",
+        "price": 3.2,
+        "availableStock": 20,
+        "bestBeforeDate": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "vendorId": 3,
+    "vendorName": "Hillside Farm",
+    "products": [
+      {
+        "productId": "P003",
+        "productName": "Raw Honey (340g)",
+        "price": 6.0,
+        "availableStock": 15,
+        "bestBeforeDate": "2026-12-31"
+      },
+      {
+        "productId": "P004",
+        "productName": "Seasonal Veg Box",
+        "price": 12.0,
+        "availableStock": 8,
+        "bestBeforeDate": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "vendorId": 4,
+    "vendorName": "Bristol Bakes",
+    "products": [
+      {
+        "productId": "P005",
+        "productName": "Sourdough Loaf",
+        "price": 4.25,
+        "availableStock": 12,
+        "bestBeforeDate": "2026-12-31"
+      },
+      {
+        "productId": "P006",
+        "productName": "Cinnamon Buns (4)",
+        "price": 5.5,
+        "availableStock": 10,
+        "bestBeforeDate": "2026-12-31"
+      }
+    ]
+  }
+]

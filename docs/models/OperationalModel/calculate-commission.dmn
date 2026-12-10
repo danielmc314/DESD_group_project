@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" id="Definitions_commission" name="Commission" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <decision id="calculate-dmn" name="Calculate commission">
+    <decisionTable id="DecisionTable_commission" hitPolicy="OUTPUT ORDER" biodi:annotationsWidth="400">
+      <input id="Input_payableTotal" label="Payable total">
+        <inputExpression id="InputExpression_payableTotal" typeRef="number">
+          <text>payableTotal</text>
+        </inputExpression>
+      </input>
+      <output id="Output_commissionRate" label="Commission rate" name="commissionRate" typeRef="number" />
+      <rule id="Rule_nothing_payable">
+        <description>Edge case</description>
+        <inputEntry id="UnaryTests_r1">
+          <text>&lt;= 0</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_r1">
+          <text>0</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_standard">
+        <description>BRFN network commission is 5%</description>
+        <inputEntry id="UnaryTests_r2">
+          <text>&gt; 0</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_r2">
+          <text>0.05</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_commission">
+      <dmndi:DMNShape id="DMNShape_calculate" dmnElementRef="calculate-dmn">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

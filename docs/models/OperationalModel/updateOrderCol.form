@@ -1,0 +1,23 @@
+{
+  "components": [
+    {
+      "label": "Order ready for collection?",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1ulrhty",
+        "columns": null
+      },
+      "id": "Field_1q6k3h5",
+      "key": "readyForCollection"
+    }
+  ],
+  "type": "default",
+  "id": "updateOrderCol",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "schemaVersion": 19
+}

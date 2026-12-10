@@ -1,0 +1,22 @@
+{
+  "components": [
+    {
+      "text": "# Prepare order {{vendorOrderId}}\nCustomer: {{customerOrder.customerName}}\n{{fulfilmentMethod}} on {{customerOrder.requestedFulfilmentDate}}\n{{#loop customerOrder.orderItems}}\n- {{productName}} x {{requestedQuantity}}\n{{/loop}}",
+      "type": "text",
+      "layout": {
+        "row": "Row_1djkbdr",
+        "columns": null
+      },
+      "id": "Field_0n1mz7v"
+    }
+  ],
+  "type": "default",
+  "id": "prepareOrder",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "schemaVersion": 19
+}
